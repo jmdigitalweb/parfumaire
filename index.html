@@ -3,249 +3,399 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#141a26">
-<title>Atmosphère Diffusion × Parfumaire — Prototype IA</title>
+<meta name="theme-color" content="#1a1f2e">
+<title>Atmosphère Diffusion × Parfumaire — AI Customer Service</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#141a26; --navy2:#1d2533; --navy3:#273143;
-  --gold:#c9a14a; --gold-light:#e6cf96; --cream:#faf7f0;
-  --ink:#1c2230; --muted:#7b8497; --line:#e6e2d8;
-  --green:#1f9d63; --red:#d64545; --amber:#e09c2c; --blue:#3b74c4;
-  --radius:16px; --nav-h:64px;
-  --shadow:0 8px 24px rgba(20,26,38,.10);
+  --bg:#fbf8f1; --bg-alt:#f3eee2; --paper:#ffffff;
+  --ink:#1a1f2e; --ink-muted:#5b6478; --ink-soft:#8c95a3;
+  --gold:#b08d4a; --gold-light:#d4b677; --gold-dark:#8a6e35; --gold-faint:#f5edd9;
+  --dark:#1a1f2e; --dark-2:#252b3d; --line:#e0d8c4; --line-soft:#ece6d4;
+  --green:#2d8a5f; --green-soft:#e3f2eb;
+  --red:#c54545; --red-soft:#fbe8e8;
+  --amber:#d4892c; --amber-soft:#fbf0dc;
+  --blue:#4a6db5; --blue-soft:#e6ecf7;
+  --radius:14px; --nav-h:62px;
+  --shadow-sm:0 2px 8px rgba(26,31,46,.06);
+  --shadow:0 8px 24px rgba(26,31,46,.10);
+  --shadow-lg:0 20px 50px rgba(26,31,46,.16);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
 body{
-  font-family:'Inter',system-ui,sans-serif;background:#e9e5db;color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;background:#d9d3bf;color:var(--ink);
   font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.01em}
 
-/* ===== Phone frame (centers app on desktop, full-bleed on mobile) ===== */
 .app{
-  max-width:440px;margin:0 auto;min-height:100vh;background:var(--cream);
-  position:relative;box-shadow:0 0 60px rgba(0,0,0,.18);
+  max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);
+  position:relative;box-shadow:0 0 80px rgba(26,31,46,.22);
   display:flex;flex-direction:column;
 }
 
-/* ===== Top bar ===== */
+/* ====== Top bar ====== */
 .topbar{
-  position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;
-  padding:14px 18px;border-bottom:2px solid var(--gold);
-  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:40;background:var(--dark);color:#fff;
+  padding:13px 16px;display:flex;align-items:center;gap:11px;
+  border-bottom:1px solid var(--gold);
 }
-.topbar .mark{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';
-  font-size:19px;color:var(--gold);font-weight:700;flex:0 0 auto}
+.topbar .mark{
+  width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond';font-size:18px;color:var(--gold);font-weight:600;flex:0 0 auto;
+  background:linear-gradient(135deg,#252b3d,#1a1f2e);
+}
 .topbar .tt{flex:1;min-width:0}
-.topbar .tt b{font-size:16px;font-weight:700;display:block;line-height:1.1}
-.topbar .tt small{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light)}
-.topbar .badge{font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold-light);
-  border:1px solid rgba(201,161,74,.5);padding:4px 8px;border-radius:99px;text-align:center;flex:0 0 auto;line-height:1.3}
+.topbar .tt b{font-size:15px;font-weight:600;display:block;line-height:1.1;letter-spacing:.01em}
+.topbar .tt small{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold-light)}
+.lang-sw{display:flex;background:rgba(255,255,255,.08);border-radius:99px;padding:3px;border:1px solid rgba(212,182,119,.25);flex:0 0 auto}
+.lang-sw button{
+  background:none;border:none;color:rgba(255,255,255,.55);font:600 11px 'Inter';
+  padding:5px 10px;border-radius:99px;cursor:pointer;letter-spacing:.5px;transition:.2s
+}
+.lang-sw button.active{background:var(--gold);color:var(--dark)}
 
-/* ===== Scroll area ===== */
-.screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--nav-h) + 20px)}
-section{display:none;padding:20px 18px}
-section.active{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ====== Scroll & sections ====== */
+.screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--nav-h) + 16px)}
+section{display:none;padding:24px 18px 8px}
+section.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
-.sec-h{margin-bottom:18px}
-.sec-h h2{font-size:27px;color:var(--navy);line-height:1.12;margin-top:3px}
-.sec-h p{color:var(--muted);font-size:14px;margin-top:8px}
+.kicker{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sec-h{margin-bottom:20px}
+.sec-h h2{font-size:30px;color:var(--ink);line-height:1.1;margin-top:4px;font-weight:700}
+.sec-h .lead{color:var(--ink-muted);font-size:14.5px;margin-top:9px;line-height:1.55}
 
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.pill.green{background:#e3f5ec;color:var(--green)} .pill.red{background:#fbe7e7;color:var(--red)}
-.pill.amber{background:#fbf0dc;color:#a8741a} .pill.blue{background:#e6eefb;color:var(--blue)}
-.pill.grey{background:#eef0f4;color:var(--muted)} .pill.gold{background:#f6eed9;color:#9a7826}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);
-  color:#fff;border:none;border-radius:11px;padding:14px 20px;font:600 15px 'Inter';cursor:pointer;width:100%}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card-deep{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;letter-spacing:.2px}
+.pill.green{background:var(--green-soft);color:var(--green)} .pill.red{background:var(--red-soft);color:var(--red)}
+.pill.amber{background:var(--amber-soft);color:#9c6213} .pill.blue{background:var(--blue-soft);color:var(--blue)}
+.pill.gold{background:var(--gold-faint);color:var(--gold-dark)} .pill.grey{background:#eee8d8;color:var(--ink-muted)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--dark);color:#fff;border:none;border-radius:11px;
+  padding:14px 20px;font:600 14.5px 'Inter';cursor:pointer;width:100%;letter-spacing:.2px
+}
 .btn:active{transform:scale(.98)}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
-.btn.sm{padding:10px 16px;font-size:13.5px;width:auto}
+.btn.gold{background:var(--gold);color:var(--dark)}
+.btn.ghost{background:transparent;color:var(--dark);border:1.5px solid var(--dark)}
 
-/* ===== KPI ===== */
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.kpi{padding:16px}
-.kpi .num{font-family:'Cormorant Garamond';font-size:34px;font-weight:700;color:var(--navy);line-height:1}
-.kpi .num span{color:var(--gold);font-size:20px}
-.kpi .lbl{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+/* ====== SECTION 1: Problem / Today vs Tomorrow ====== */
+.hero-prob{padding:24px 22px;background:linear-gradient(180deg,#fff 0%,var(--bg-alt) 100%);border-radius:var(--radius);border:1px solid var(--line);margin-bottom:22px}
+.hero-prob .quote{font-family:'Cormorant Garamond';font-size:22px;line-height:1.25;color:var(--ink);font-style:italic}
+.hero-prob .quote::before{content:"« ";color:var(--gold);font-size:32px;vertical-align:-4px}
+.hero-prob .quote::after{content:" »";color:var(--gold);font-size:32px;vertical-align:-4px}
+.hero-prob .who{margin-top:12px;font-size:12px;color:var(--ink-muted);letter-spacing:.3px}
+.hero-prob .who b{color:var(--ink)}
 
-/* ===== Architecture (vertical flow) ===== */
-.flow{display:flex;flex-direction:column;gap:0;align-items:center}
-.fnode{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;gap:13px;align-items:center}
-.fnode .ico{font-size:24px;flex:0 0 auto}
-.fnode b{display:block;font-size:14.5px;color:var(--navy)}
-.fnode span{font-size:12px;color:var(--muted);line-height:1.3}
-.fnode.hl{border-color:var(--gold);background:#fdf9ef}
-.fnode.dark{background:var(--navy);border-color:var(--navy)}
-.fnode.dark b{color:var(--gold-light)} .fnode.dark span{color:#aeb6c6}
-.frow{display:flex;gap:10px;width:100%}
-.frow .fnode{flex:1}
-.fconn{height:22px;width:2px;background:linear-gradient(var(--gold),var(--gold));opacity:.5;margin:3px 0}
-.flabel{font-size:10.5px;color:var(--muted);text-align:center;padding:6px 0;letter-spacing:.3px}
-.legend{margin-top:18px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:7px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.compare{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:24px}
+.compare-col{padding:18px;border-radius:var(--radius);border:1px solid var(--line)}
+.compare-col.before{background:#fbf3f3;border-color:#f0d4d4}
+.compare-col.after{background:#f0f8f3;border-color:#cfe7d8}
+.compare-col h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.compare-col.before h4{color:#9a3030}
+.compare-col.after h4{color:#1f6b46}
+.compare-col ul{list-style:none;padding:0}
+.compare-col li{font-size:13.5px;padding:6px 0;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.compare-col li::before{content:"";flex:0 0 auto;margin-top:7px;width:6px;height:6px;border-radius:50%}
+.compare-col.before li::before{background:#c54545}
+.compare-col.after li::before{background:#2d8a5f}
 
-/* ===== Call simulator ===== */
-.sim-phone{background:#f4f2ec;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
-.call-banner{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px}
-.call-banner .avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);
-  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:0 0 auto}
-.call-banner b{font-size:14px;display:block} .call-banner small{font-size:11px;color:var(--gold-light)}
-.call-timer{margin-left:auto;font-size:13px;color:#9fe3bf;font-variant-numeric:tabular-nums;flex:0 0 auto}
-.convo{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:150px}
-.bubble{max-width:90%;padding:11px 14px;border-radius:15px;font-size:14px;animation:fade .3s ease;line-height:1.45}
-.bubble.agent{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
-.bubble.agent .who{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
-.bubble.caller{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.choices{padding:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;background:#fff}
-.choices button{background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:12px;
-  padding:13px 15px;font:600 14px 'Inter';cursor:pointer;text-align:left;line-height:1.35}
-.choices button:active{background:var(--navy);color:#fff}
-.choices .hint{font-size:11.5px;color:var(--muted);text-align:center;padding:2px}
+/* ROI calculator */
+.roi{padding:22px;background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);border-radius:var(--radius);color:#fff;box-shadow:var(--shadow-lg);margin-bottom:8px;overflow:hidden;position:relative}
+.roi::before{content:"";position:absolute;top:-50%;right:-30%;width:300px;height:300px;background:radial-gradient(circle,rgba(212,182,119,.18) 0%,transparent 70%);pointer-events:none}
+.roi .title{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;position:relative}
+.roi .num{font-family:'Cormorant Garamond';font-size:54px;font-weight:700;color:#fff;line-height:1;margin:6px 0 4px;letter-spacing:-.02em;position:relative}
+.roi .num .euro{color:var(--gold);font-size:38px}
+.roi .sub{font-size:12.5px;color:rgba(255,255,255,.65);margin-bottom:18px;position:relative}
+.roi .slider-row{margin-top:14px;position:relative}
+.roi .slider-row label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.75);margin-bottom:4px}
+.roi .slider-row label b{color:var(--gold-light);font-weight:600}
+.roi input[type=range]{
+  width:100%;-webkit-appearance:none;appearance:none;height:4px;
+  background:rgba(212,182,119,.25);border-radius:99px;outline:none;cursor:pointer
+}
+.roi input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;
+  background:var(--gold);border-radius:50%;cursor:pointer;border:2px solid var(--dark)
+}
+.roi input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--gold);border-radius:50%;cursor:pointer;border:2px solid var(--dark)}
+.roi .breakdown{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(212,182,119,.3);font-size:12px;color:rgba(255,255,255,.7);position:relative}
+.roi .breakdown div{display:flex;justify-content:space-between;padding:3px 0}
+.roi .breakdown b{color:var(--gold-light);font-weight:600}
 
-.syslog-card{padding:16px}
-.syslog-card h3{font-size:16px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.syslog-card .sub{font-size:12.5px;color:var(--muted);margin:3px 0 12px}
-.log-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);animation:fade .35s ease;align-items:flex-start}
-.log-item .t{font-size:10.5px;color:var(--muted);min-width:44px;padding-top:2px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+/* ====== SECTION 2: Léa voice demo ====== */
+.lea-stage{background:var(--paper);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow)}
+.lea-banner{
+  background:linear-gradient(180deg,#1f2536 0%,#13182a 100%);color:#fff;
+  padding:24px 20px;text-align:center;position:relative
+}
+.lea-avatar{
+  width:96px;height:96px;border-radius:50%;margin:0 auto 14px;
+  background:linear-gradient(135deg,var(--gold) 0%,#e6c98d 50%,var(--gold) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond';font-size:46px;color:var(--dark);font-weight:600;
+  position:relative;cursor:pointer;box-shadow:0 0 0 0 rgba(212,182,119,.6),0 8px 24px rgba(0,0,0,.3);
+  transition:transform .2s
+}
+.lea-avatar:active{transform:scale(.96)}
+.lea-avatar.speaking{animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(212,182,119,.6),0 8px 24px rgba(0,0,0,.3)}
+  100%{box-shadow:0 0 0 22px rgba(212,182,119,0),0 8px 24px rgba(0,0,0,.3)}
+}
+.lea-banner b{display:block;font-family:'Cormorant Garamond';font-size:24px;font-weight:600;color:#fff;margin-bottom:3px}
+.lea-banner small{font-size:11px;color:var(--gold-light);letter-spacing:1.5px;text-transform:uppercase}
+.lea-tap{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(212,182,119,.18);
+  border:1px solid rgba(212,182,119,.4);border-radius:99px;padding:7px 14px;font-size:11.5px;
+  color:var(--gold-light);margin-top:14px;font-weight:500
+}
+.wave{display:inline-flex;align-items:center;gap:2px;margin-left:4px}
+.wave span{display:inline-block;width:2.5px;height:8px;background:var(--gold-light);border-radius:2px;animation:wavebar 1s ease-in-out infinite}
+.wave span:nth-child(2){animation-delay:.15s;height:14px}
+.wave span:nth-child(3){animation-delay:.3s;height:10px}
+.wave span:nth-child(4){animation-delay:.45s;height:16px}
+.wave span:nth-child(5){animation-delay:.6s;height:8px}
+@keyframes wavebar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.lea-banner .wave-wrap{display:none;margin-top:14px}
+.lea-banner .wave-wrap.on{display:flex;justify-content:center}
+
+.call-area{padding:0}
+.convo{padding:18px 16px;display:flex;flex-direction:column;gap:10px;min-height:140px}
+.bubble{max-width:90%;padding:11px 14px;border-radius:14px;font-size:13.5px;animation:fade .3s ease;line-height:1.45}
+.bubble.agent{background:var(--bg-alt);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--ink)}
+.bubble.agent .who{font-size:9.5px;color:var(--gold-dark);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.bubble.caller{background:var(--dark);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.choices{padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;background:#fbf9f2}
+.choices button{
+  background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);border-radius:11px;
+  padding:13px 14px;font:600 13.5px 'Inter';cursor:pointer;text-align:left;line-height:1.35
+}
+.choices button:active{background:var(--dark);color:#fff}
+.choices .hint{font-size:11px;color:var(--ink-muted);text-align:center;padding:2px;font-style:italic}
+
+.behind-card{padding:18px}
+.behind-card h3{font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.behind-card .sub{font-size:12px;color:var(--ink-muted);margin:3px 0 12px}
+.log-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-soft);animation:fade .3s ease;align-items:flex-start}
+.log-item .t{font-size:10.5px;color:var(--ink-soft);min-width:42px;padding-top:2px;font-variant-numeric:tabular-nums;flex:0 0 auto;font-weight:500}
 .log-item .tag{font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 7px;border-radius:5px;white-space:nowrap;margin-top:1px;flex:0 0 auto}
-.tag.zoho{background:#e6eefb;color:var(--blue)} .tag.desk{background:#f0e9fb;color:#7a4fc9}
-.tag.voip{background:#e3f5ec;color:var(--green)} .tag.ia{background:#f6eed9;color:#9a7826}
-.tag.pay{background:#fbe7e7;color:var(--red)} .tag.wa{background:#e1f6e4;color:#1d8a45}
-.log-item .msg{font-size:12.5px;flex:1;line-height:1.4} .log-item .msg b{color:var(--navy)}
-.empty-log{color:var(--muted);font-size:13px;padding:20px;text-align:center;border:1.5px dashed var(--line);border-radius:10px}
-.ctx{margin-top:14px;border:1.5px solid var(--gold);border-radius:13px;padding:15px;background:#fdf9ef;display:none;animation:fade .4s ease}
-.ctx h4{font-size:11.5px;color:#9a7826;letter-spacing:.8px;text-transform:uppercase;margin-bottom:9px}
+.tag.zoho{background:#e1eafa;color:#2954a8} .tag.desk{background:#ede4f7;color:#6a3eb5}
+.tag.voip{background:var(--green-soft);color:var(--green)} .tag.ia{background:var(--gold-faint);color:var(--gold-dark)}
+.tag.pay{background:var(--red-soft);color:var(--red)} .tag.wa{background:#dcf3df;color:#1a7038}
+.log-item .msg{font-size:12.5px;flex:1;line-height:1.4;color:var(--ink)} .log-item .msg b{color:var(--dark)}
+.empty-log{color:var(--ink-muted);font-size:13px;padding:24px 12px;text-align:center;border:1.5px dashed var(--line);border-radius:10px}
+.ctx{margin-top:14px;border:1.5px solid var(--gold);border-radius:13px;padding:15px;background:var(--gold-faint);display:none;animation:fade .4s ease}
+.ctx h4{font-size:11px;color:var(--gold-dark);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:9px;font-weight:700}
 .ctx .row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed #e8dcc0}
 .ctx .row:last-child{border:none}
-.ctx .row span:first-child{color:var(--muted);flex:0 0 auto}
-.ctx .row span:last-child{font-weight:600;color:var(--navy);text-align:right}
+.ctx .row span:first-child{color:var(--ink-muted);flex:0 0 auto}
+.ctx .row span:last-child{font-weight:600;color:var(--dark);text-align:right}
 
-/* ===== Dashboard cards ===== */
-.dseg{display:flex;gap:7px;margin-bottom:16px;background:#efe9dc;padding:5px;border-radius:13px}
-.dseg button{flex:1;background:none;border:none;border-radius:9px;padding:10px 4px;font:600 12.5px 'Inter';color:var(--muted);cursor:pointer;line-height:1.2}
-.dseg button.active{background:var(--navy);color:var(--gold-light)}
+.tts-warn{margin:0 16px 12px;padding:9px 12px;background:#fff7e6;border:1px solid #f0d49a;border-radius:8px;font-size:11.5px;color:#8a6213;display:none}
+.tts-warn.show{display:block}
+
+/* ====== SECTION 3: Dashboard ====== */
+.live-counter{padding:18px;background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);border-radius:var(--radius);color:#fff;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.live-counter::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(212,182,119,.15),transparent 60%);pointer-events:none}
+.live-counter .lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:6px;position:relative}
+.live-counter .lbl .dot{width:7px;height:7px;border-radius:50%;background:#4caf50;box-shadow:0 0 8px #4caf50;animation:livedot 1.5s ease-in-out infinite}
+@keyframes livedot{0%,100%{opacity:1}50%{opacity:.3}}
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;position:relative}
+.lc-grid .it{padding:9px 0}
+.lc-grid .it .v{font-family:'Cormorant Garamond';font-size:26px;color:#fff;font-weight:700;line-height:1}
+.lc-grid .it .v small{font-family:'Inter';font-size:13px;color:var(--gold-light);font-weight:500;margin-left:2px}
+.lc-grid .it .k{font-size:10.5px;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.3px}
+
+.dseg{display:flex;gap:5px;margin-bottom:16px;background:var(--bg-alt);padding:4px;border-radius:11px;border:1px solid var(--line-soft)}
+.dseg button{flex:1;background:none;border:none;border-radius:8px;padding:10px 4px;font:600 12px 'Inter';color:var(--ink-muted);cursor:pointer;line-height:1.2;letter-spacing:.2px}
+.dseg button.active{background:var(--dark);color:var(--gold-light)}
 .dpane{display:none} .dpane.active{display:block;animation:fade .3s ease}
-.rec{padding:15px;margin-bottom:12px}
+.rec{padding:15px;margin-bottom:11px}
 .rec .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.rec .nm{font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.15}
-.rec .meta{font-size:12px;color:var(--muted);margin-top:2px}
-.rec .body{font-size:13.5px;color:#3a4150;margin:8px 0}
-.rec .ln{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0}
-.rec .ln span:first-child{color:var(--muted)}
-.rec .ln span:last-child{font-weight:600;text-align:right}
+.rec .nm{font-size:14.5px;font-weight:600;color:var(--dark);line-height:1.2}
+.rec .meta{font-size:11.5px;color:var(--ink-muted);margin-top:2px}
+.rec .body{font-size:13px;color:var(--ink);margin:8px 0}
+.rec .ln{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0}
+.rec .ln span:first-child{color:var(--ink-muted)}
+.rec .ln span:last-child{font-weight:600;text-align:right;color:var(--ink)}
 .sla{font-variant-numeric:tabular-nums;font-weight:700}
 .sla.ok{color:var(--green)} .sla.warn{color:var(--amber)} .sla.late{color:var(--red)}
-.dfoot{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 4px 2px;line-height:1.4}
-.dfoot b{color:var(--navy)}
+.dfoot{font-size:11px;color:var(--ink-muted);text-align:center;padding:8px 4px 2px;line-height:1.5}
+.dfoot b{color:var(--ink)}
 
-/* ===== Mobile app mockups (carousel-ish stacked) ===== */
-.demo-phone{background:var(--navy);border-radius:26px;padding:9px;box-shadow:var(--shadow);margin-bottom:10px}
-.demo-screen{background:#f4f2ec;border-radius:19px;overflow:hidden;min-height:480px;display:flex;flex-direction:column}
-.demo-head{background:var(--navy);color:#fff;padding:15px;font-size:14.5px;font-weight:600}
-.demo-head small{display:block;font-weight:400;font-size:11px;color:var(--gold-light);margin-top:2px}
-.push{margin:13px;background:#fff;border-radius:13px;border-left:4px solid var(--gold);padding:13px;box-shadow:var(--shadow)}
-.push .app{font-size:10px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
-.push b{font-size:13.5px;color:var(--navy);display:block;margin:5px 0 3px}
-.push p{font-size:12.5px;color:#444;line-height:1.4}
-.ld{margin:0 13px 13px;background:#fff;border-radius:13px;border:1px solid var(--line);padding:14px}
-.ld h5{font-size:13px;color:var(--navy);margin-bottom:8px}
-.fl{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed #eee}
-.fl span:first-child{color:var(--muted);flex:0 0 auto} .fl span:last-child{font-weight:600;text-align:right}
-.qa{display:flex;gap:7px;margin-top:12px}
-.qa button{flex:1;font:600 11.5px 'Inter';padding:11px 4px;border-radius:9px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
-.qa button.primary{background:var(--navy);color:#fff}
-.route{margin:0 13px 9px;background:#fff;border-radius:12px;border:1px solid var(--line);padding:12px;display:flex;gap:11px;align-items:center}
-.route .hr{font-size:12px;font-weight:700;color:var(--gold);min-width:42px;flex:0 0 auto}
-.route b{font-size:13px;color:var(--navy);display:block} .route small{font-size:11.5px;color:var(--muted)}
-.route .st{margin-left:auto;flex:0 0 auto}
-.pod{padding:13px;flex:1;display:flex;flex-direction:column}
-.pod-check{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:12px}
-.pod-check label{display:flex;align-items:center;gap:11px;font-size:13.5px;padding:8px 0;cursor:pointer}
-.pod-check input{accent-color:var(--gold);width:19px;height:19px;flex:0 0 auto}
-#sigpad{background:#fff;border:1.5px dashed #b9b29e;border-radius:12px;width:100%;height:150px;touch-action:none;cursor:crosshair;display:block}
-.sig-hint{font-size:11.5px;color:var(--muted);text-align:center;margin:7px 0 11px}
-.pod-done{display:none;text-align:center;padding:30px 16px;animation:fade .4s}
-.pod-done .ok{width:60px;height:60px;border-radius:50%;background:#e3f5ec;color:var(--green);font-size:28px;
-  display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.pod-done b{color:var(--navy);font-size:15px} .pod-done p{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
-.tabset{display:flex;gap:7px;margin-bottom:14px}
-.tabset button{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;font:600 12px 'Inter';color:var(--muted);cursor:pointer;line-height:1.2}
-.tabset button.active{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+/* ====== SECTION 4: Mobile / Tech / POD ====== */
+.tabset{display:flex;gap:6px;margin-bottom:14px}
+.tabset button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:11px 4px;font:600 11.5px 'Inter';color:var(--ink-muted);cursor:pointer;line-height:1.2}
+.tabset button.active{background:var(--dark);border-color:var(--dark);color:var(--gold-light)}
 .mtab{display:none} .mtab.active{display:block;animation:fade .3s}
 
-/* ===== Diagnostic chat ===== */
-.chat{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;margin-bottom:14px}
-.chat-head{background:var(--navy);color:#fff;padding:14px;display:flex;gap:11px;align-items:center}
-.chat-head .avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);
-  display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
-.chat-head b{font-size:14px;display:block} .chat-head small{font-size:11px;color:var(--gold-light)}
-.chat-body{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:230px;max-height:60vh;overflow-y:auto}
-.chat-foot{border-top:1px dashed var(--line);padding:12px;display:flex;flex-wrap:wrap;gap:8px}
-.chat-foot button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;
-  padding:10px 15px;font:600 13px 'Inter';cursor:pointer;line-height:1.2}
-.chat-foot button:active{background:var(--navy);color:#fff}
-.reco{border:1.5px solid var(--gold);background:#fdf9ef;border-radius:14px;padding:15px;align-self:stretch;animation:fade .4s}
-.reco .tagline{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px}
-.reco h4{font-family:'Cormorant Garamond';font-size:21px;color:var(--navy);line-height:1.1}
-.reco ul{margin:10px 0 0 18px;font-size:13px;color:#3a4150}
-.reco ul li{margin-bottom:4px}
-.reco .price{margin-top:11px;font-size:13px;color:var(--navy)} .reco .price b{font-size:17px}
-.scn-card{padding:15px;margin-bottom:14px}
-.scn-card h3{font-size:15px;color:var(--navy)}
-.scn-card .sub{font-size:12px;color:var(--muted);margin:3px 0 11px}
-.scn{border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13px;display:flex;gap:11px;align-items:center;color:#3a4150;margin-bottom:8px}
-.scn .ico{font-size:18px} .scn.active{border-color:var(--gold);background:#fdf9ef;font-weight:600}
-.leadc{display:none;margin-top:6px;animation:fade .4s}
+.demo-phone{background:var(--dark);border-radius:26px;padding:8px;box-shadow:var(--shadow-lg);margin-bottom:10px}
+.demo-screen{background:#f4f1e8;border-radius:19px;overflow:hidden;min-height:460px;display:flex;flex-direction:column}
+.demo-head{background:var(--dark);color:#fff;padding:14px 16px;font-size:14px;font-weight:600;border-bottom:1px solid var(--gold-dark)}
+.demo-head small{display:block;font-weight:400;font-size:10.5px;color:var(--gold-light);margin-top:2px;letter-spacing:.5px}
+.push{margin:12px;background:#fff;border-radius:12px;border-left:3px solid var(--gold);padding:13px;box-shadow:var(--shadow-sm)}
+.push .app{font-size:9.5px;color:var(--ink-muted);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between;font-weight:600}
+.push b{font-size:13px;color:var(--dark);display:block;margin:5px 0 3px;font-weight:600}
+.push p{font-size:12.5px;color:#444;line-height:1.45}
+.ld{margin:0 12px 12px;background:#fff;border-radius:12px;border:1px solid var(--line);padding:14px}
+.ld h5{font-size:12px;color:var(--gold-dark);margin-bottom:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.fl{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--line-soft)}
+.fl span:first-child{color:var(--ink-muted);flex:0 0 auto}
+.fl span:last-child{font-weight:600;text-align:right;color:var(--ink)}
+.qa{display:flex;gap:6px;margin-top:11px}
+.qa button{flex:1;font:600 11px 'Inter';padding:10px 4px;border-radius:8px;border:1.5px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer}
+.qa button.primary{background:var(--dark);color:#fff}
+.route{margin:0 12px 8px;background:#fff;border-radius:11px;border:1px solid var(--line);padding:11px 12px;display:flex;gap:10px;align-items:center}
+.route .hr{font-size:12px;font-weight:700;color:var(--gold);min-width:40px;flex:0 0 auto}
+.route b{font-size:12.5px;color:var(--dark);display:block;font-weight:600} .route small{font-size:11px;color:var(--ink-muted)}
+.route .st{margin-left:auto;flex:0 0 auto}
 
-/* ===== Notifications ===== */
-.wa{background:#e3ddcf;border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
-.wa-head{background:#075e54;color:#fff;padding:13px 15px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:9px}
+.pod{padding:12px;flex:1;display:flex;flex-direction:column}
+.pod-check{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:11px}
+.pod-check label{display:flex;align-items:center;gap:11px;font-size:12.5px;padding:7px 0;cursor:pointer;color:var(--ink)}
+.pod-check input{accent-color:var(--gold);width:18px;height:18px;flex:0 0 auto}
+#sigpad{background:#fff;border:1.5px dashed #c2b88a;border-radius:11px;width:100%;height:130px;touch-action:none;cursor:crosshair;display:block}
+.sig-hint{font-size:11px;color:var(--ink-muted);text-align:center;margin:7px 0 10px;font-style:italic}
+
+.pod-done{display:none;padding:14px;animation:fade .4s}
+.pdf-preview{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 16px;box-shadow:var(--shadow);position:relative}
+.pdf-preview::after{content:"PDF";position:absolute;top:8px;right:10px;font-size:8px;font-weight:700;color:var(--red);letter-spacing:1.5px;background:var(--red-soft);padding:3px 6px;border-radius:3px}
+.pdf-cartouche{border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+.pdf-cartouche b{font-family:'Cormorant Garamond';font-size:16px;color:var(--dark);font-weight:600;display:block}
+.pdf-cartouche small{font-size:9px;color:var(--ink-muted);letter-spacing:.5px;text-transform:uppercase}
+.pdf-title{font-size:10.5px;font-weight:700;color:var(--ink);text-align:center;margin:8px 0;letter-spacing:1px;text-transform:uppercase;background:var(--bg-alt);padding:5px;border-radius:4px}
+.pdf-row{display:flex;justify-content:space-between;font-size:10.5px;padding:3px 0;border-bottom:1px dotted var(--line-soft)}
+.pdf-row span:first-child{color:var(--ink-muted)}
+.pdf-row span:last-child{font-weight:600;color:var(--ink)}
+.pdf-checks{margin-top:6px;font-size:10px;color:var(--ink);line-height:1.6}
+.pdf-checks div::before{content:"✓ ";color:var(--green);font-weight:700}
+.pdf-sig-block{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.pdf-sig-block .lab{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:3px}
+.pdf-sig-block .val{font-size:10.5px;color:var(--ink);font-weight:600;line-height:1.3}
+.pdf-sig-img{border:1px dashed var(--line);border-radius:4px;padding:3px;background:#fff;margin-top:3px;text-align:center}
+.pdf-sig-img canvas{display:block;width:100%;max-width:140px;margin:0 auto}
+.pdf-meta{margin-top:10px;display:flex;justify-content:space-between;font-size:8.5px;color:var(--ink-soft);padding-top:6px;border-top:1px dotted var(--line)}
+.pod-done .archived{margin-top:12px;background:var(--green-soft);border:1px solid #c1e2d2;border-radius:10px;padding:11px 13px;font-size:12px;color:#1a5a37}
+.pod-done .archived b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:5px}
+.pod-done .archived ul{list-style:none;padding-left:0}
+.pod-done .archived li{padding:2px 0}
+
+/* ====== SECTION 5: Customer touchpoints (notifications + diagnostic) ====== */
+.touch-tabs{display:flex;gap:6px;margin-bottom:16px}
+.touch-tabs button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;font:600 11.5px 'Inter';color:var(--ink-muted);cursor:pointer}
+.touch-tabs button.active{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.touch-pane{display:none}.touch-pane.active{display:block;animation:fade .3s}
+
+/* WhatsApp */
+.wa{background:#e3ddcf;border-radius:var(--radius);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.wa-head{background:#075e54;color:#fff;padding:13px 15px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px}
 .wa-body{padding:14px;display:flex;flex-direction:column;gap:9px}
-.wa-msg{background:#fff;border-radius:11px;border-top-left-radius:3px;padding:10px 12px;font-size:13px;
-  max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:flex-start;line-height:1.45}
+.wa-msg{background:#fff;border-radius:11px;border-top-left-radius:3px;padding:10px 12px;font-size:12.5px;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:flex-start;line-height:1.5}
 .wa-msg .when{display:block;font-size:9.5px;color:#9aa0a6;text-align:right;margin-top:4px}
 .wa-msg b{color:#075e54}
-.wa-day{align-self:center;font-size:10px;background:#fff;border-radius:6px;padding:3px 11px;color:var(--muted);box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.wa-day{align-self:center;font-size:10px;background:#fff;border-radius:6px;padding:3px 11px;color:var(--ink-muted);box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .email{padding:0;overflow:hidden}
-.email-bar{background:#fbfaf6;border-bottom:1px solid var(--line);padding:13px 15px;font-size:12.5px}
-.email-bar b{color:var(--navy)} .email-bar div{color:var(--muted);margin-top:3px}
+.email-bar{background:#fbfaf6;border-bottom:1px solid var(--line);padding:13px 15px;font-size:12px}
+.email-bar b{color:var(--ink)} .email-bar div{color:var(--ink-muted);margin-top:3px}
 .email-body{padding:18px}
-.email-body .ebrand{font-family:'Cormorant Garamond';font-size:21px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:9px;margin-bottom:13px}
-.email-body p{font-size:13.5px;margin-bottom:10px;color:#3a4150}
-.email-body .ebox{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;margin:12px 0}
+.email-body .ebrand{font-family:'Cormorant Garamond';font-size:22px;color:var(--dark);border-bottom:2px solid var(--gold);padding-bottom:9px;margin-bottom:13px;font-weight:600}
+.email-body p{font-size:13px;margin-bottom:10px;color:var(--ink)}
+.email-body .ebox{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12px;margin:12px 0}
 .email-body .ebox div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
-.email-body .ebox span:first-child{color:var(--muted);flex:0 0 auto}
-.email-body .ebox span:last-child{text-align:right}
+.email-body .ebox span:first-child{color:var(--ink-muted);flex:0 0 auto}
+.email-body .ebox span:last-child{text-align:right;color:var(--ink);font-weight:600}
 
-/* ===== Roadmap ===== */
-.phase{padding:18px;border-left:4px solid var(--gold);margin-bottom:14px;position:relative}
-.phase .pn{font-family:'Cormorant Garamond';font-size:40px;color:#ece5d2;font-weight:700;position:absolute;top:12px;right:16px;line-height:1}
-.phase .weeks{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700}
-.phase h3{font-size:17px;color:var(--navy);margin:4px 0 6px;max-width:78%}
-.phase .goal{font-size:12.5px;color:var(--muted);font-style:italic;margin-bottom:10px}
-.phase ul{margin:0 0 0 17px;font-size:13px;color:#3a4150;display:flex;flex-direction:column;gap:5px}
+/* Diagnostic chat */
+.chat{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.chat-head{background:var(--dark);color:#fff;padding:13px;display:flex;gap:11px;align-items:center}
+.chat-head .avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-weight:600;font-family:'Cormorant Garamond';font-size:16px;flex:0 0 auto}
+.chat-head b{font-size:13.5px;display:block;font-weight:600} .chat-head small{font-size:10.5px;color:var(--gold-light);letter-spacing:.5px}
+.chat-body{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:200px;max-height:55vh;overflow-y:auto}
+.chat-foot{border-top:1px dashed var(--line);padding:11px;display:flex;flex-wrap:wrap;gap:7px;background:#fbf9f2}
+.chat-foot button{border:1.5px solid var(--dark);background:#fff;color:var(--dark);border-radius:99px;padding:9px 14px;font:600 12.5px 'Inter';cursor:pointer;line-height:1.2}
+.chat-foot button:active{background:var(--dark);color:#fff}
 
-.note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px;padding:0 10px;line-height:1.5}
+.reco{border:1.5px solid var(--gold);background:linear-gradient(135deg,#fff 0%,var(--gold-faint) 100%);border-radius:13px;padding:0;align-self:stretch;animation:fade .4s;overflow:hidden;box-shadow:var(--shadow-sm)}
+.reco-img{width:100%;height:160px;background:#f0e8d2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.reco-img img{width:100%;height:100%;object-fit:contain;padding:14px;mix-blend-mode:multiply}
+.reco-img .mist{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,rgba(212,182,119,.35) 0%,transparent 50%);animation:mist 3s ease-in-out infinite}
+@keyframes mist{0%,100%{opacity:.3;transform:translateY(8px)}50%{opacity:.7;transform:translateY(0)}}
+.reco-body{padding:14px 16px}
+.reco .tagline{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark);font-weight:700;margin-bottom:4px}
+.reco h4{font-family:'Cormorant Garamond';font-size:22px;color:var(--dark);line-height:1.1;font-weight:600}
+.reco ul{margin:11px 0 0 18px;font-size:12.5px;color:var(--ink);padding-left:0;list-style:none}
+.reco ul li{margin-bottom:5px;padding-left:18px;position:relative}
+.reco ul li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.reco .price{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink)}
+.reco .price b{font-size:17px;color:var(--dark);font-weight:700}
 
-/* ===== Bottom nav ===== */
+.scn-card{padding:15px;margin-bottom:14px}
+.scn-card h3{font-size:14px;color:var(--ink);font-weight:600}
+.scn-card .sub{font-size:11.5px;color:var(--ink-muted);margin:3px 0 11px}
+.scn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:12.5px;display:flex;gap:11px;align-items:center;color:var(--ink);margin-bottom:7px;background:var(--paper)}
+.scn .ico{font-size:17px} .scn.active{border-color:var(--gold);background:var(--gold-faint);font-weight:600}
+.leadc{display:none;margin-top:8px;animation:fade .4s}
+
+/* ====== SECTION 6: Plan & Pricing ====== */
+.phase{padding:18px;border-left:3px solid var(--gold);margin-bottom:12px;position:relative;background:var(--paper)}
+.phase .pn{font-family:'Cormorant Garamond';font-size:40px;color:#ede5cf;font-weight:700;position:absolute;top:10px;right:14px;line-height:1}
+.phase .weeks{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
+.phase h3{font-size:16.5px;color:var(--ink);margin:4px 0 5px;max-width:78%;font-family:'Cormorant Garamond';font-weight:600}
+.phase .goal{font-size:12px;color:var(--ink-muted);font-style:italic;margin-bottom:9px}
+.phase ul{margin:0 0 0 16px;font-size:12.5px;color:var(--ink);display:flex;flex-direction:column;gap:4px;padding-left:0;list-style:none}
+.phase ul li{padding-left:14px;position:relative}
+.phase ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.phase .price{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:12.5px}
+.phase .price span:last-child{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;color:var(--dark)}
+
+.invest{padding:18px;background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);color:#fff;border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow)}
+.invest .kicker{color:var(--gold-light)}
+.invest h3{font-family:'Cormorant Garamond';font-size:24px;font-weight:600;margin:6px 0 3px;color:#fff}
+.invest .sub{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px}
+.invest .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed rgba(212,182,119,.2)}
+.invest .row:last-child{border:none;padding-top:10px;margin-top:3px;border-top:1px solid var(--gold)}
+.invest .row span:first-child{color:rgba(255,255,255,.8)}
+.invest .row span:last-child{color:var(--gold-light);font-weight:700;font-variant-numeric:tabular-nums}
+.invest .row.total span:last-child{font-family:'Cormorant Garamond';font-size:22px;color:#fff}
+
+/* ====== SECTION 7: Architecture (last for the CTO) ====== */
+.flow{display:flex;flex-direction:column;gap:0;align-items:center}
+.fnode{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;gap:12px;align-items:center}
+.fnode .ico{font-size:22px;flex:0 0 auto;width:32px;text-align:center}
+.fnode b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.fnode span{font-size:11.5px;color:var(--ink-muted);line-height:1.3}
+.fnode.hl{border-color:var(--gold);background:linear-gradient(135deg,#fff 0%,var(--gold-faint) 100%)}
+.fnode.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.fnode.dark b{color:var(--gold-light)} .fnode.dark span{color:rgba(255,255,255,.65)}
+.frow{display:flex;gap:9px;width:100%}
+.frow .fnode{flex:1}
+.frow .fnode b{font-size:13px}
+.fconn{height:18px;width:2px;background:var(--gold);opacity:.4;margin:2px 0}
+.flabel{font-size:10px;color:var(--ink-muted);text-align:center;padding:5px 0;letter-spacing:.3px;font-style:italic}
+
+.note{font-size:11.5px;color:var(--ink-muted);text-align:center;margin-top:14px;padding:0 10px;line-height:1.5}
+
+/* ====== Bottom nav ====== */
 .botnav{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;
-  height:var(--nav-h);background:var(--navy);border-top:1px solid #2a3346;z-index:50;
-  display:flex;padding:6px 4px 8px;
+  height:var(--nav-h);background:var(--dark);border-top:1px solid var(--gold-dark);z-index:50;
+  display:flex;padding:5px 2px 6px
 }
-.botnav button{flex:1;background:none;border:none;color:#7b8497;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:2px;cursor:pointer;font:600 9px 'Inter';padding:0 2px;line-height:1.1}
-.botnav button .ic{font-size:19px;line-height:1}
+.botnav button{
+  flex:1;background:none;border:none;color:rgba(255,255,255,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;font:600 8.5px 'Inter';padding:0 1px;line-height:1.1
+}
+.botnav button .ic{font-size:18px;line-height:1}
 .botnav button.active{color:var(--gold-light)}
-.botnav button.active .ic{transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -253,353 +403,1027 @@ section.active{display:block;animation:fade .3s ease}
 
   <div class="topbar">
     <div class="mark">A</div>
-    <div class="tt"><b>Atmosphère Diffusion</b><small>× Parfumaire · Service Client IA</small></div>
-    <div class="badge">Prototype<br>démo</div>
+    <div class="tt">
+      <b>Atmosphère Diffusion</b>
+      <small data-i18n="topbar.sub">× Parfumaire · Service Client IA</small>
+    </div>
+    <div class="lang-sw">
+      <button id="lang-fr" class="active">FR</button>
+      <button id="lang-en">EN</button>
+    </div>
   </div>
 
   <div class="screen" id="screen">
 
-  <!-- ===== OVERVIEW ===== -->
-  <section id="overview" class="active">
+  <!-- ====== SECTION 1: PROBLEM + ROI ====== -->
+  <section id="problem" class="active">
     <div class="sec-h">
-      <div class="kicker">Architecture cible</div>
-      <h2>Un accueil, trois pôles, zéro ressaisie</h2>
-      <p>Chaque appel, commande web ou diagnostic alimente le même socle : Zoho comme référentiel, un agent IA en façade, et des automatisations fiables.</p>
-    </div>
-    <div class="kpis">
-      <div class="card kpi"><div class="num">3</div><div class="lbl">Pôles : Commercial · SAV · Paiements</div></div>
-      <div class="card kpi"><div class="num">1<span> fois</span></div><div class="lbl">Le client ne se répète jamais</div></div>
-      <div class="card kpi"><div class="num">0</div><div class="lbl">Carte par téléphone : liens sécurisés</div></div>
-      <div class="card kpi"><div class="num">100<span>%</span></div><div class="lbl">Visites tracées &amp; archivées</div></div>
+      <div class="kicker" data-i18n="s1.kicker">Le constat</div>
+      <h2 data-i18n="s1.title">Aujourd'hui, votre service client perd 316 000 € par an</h2>
+      <p class="lead" data-i18n="s1.lead">En transformant 5 frictions quotidiennes, votre équipe récupère 156 000 € dès la première année. Voici comment.</p>
     </div>
 
-    <div class="flow">
-      <div class="frow">
-        <div class="fnode"><span class="ico">📞</span><div><b>Appels</b><span>Net2Phone</span></div></div>
-        <div class="fnode"><span class="ico">🛒</span><div><b>Shopify</b><span>Parfumaire</span></div></div>
-      </div>
-      <div class="fconn"></div>
-      <div class="flabel">événements · webhooks · conversations</div>
-      <div class="fconn"></div>
-      <div class="fnode hl"><span class="ico">🤖</span><div><b>Agents IA — « Léa » + Diagnostic Odeurs</b><span>Voix féminine FR · routage 3 pôles · base de connaissances partagée</span></div></div>
-      <div class="fconn"></div>
-      <div class="fnode dark"><span class="ico">⚙️</span><div><b>Hub d'intégration</b><span>Recherche client · leads &amp; tickets · liens de paiement · notifications · PDF</span></div></div>
-      <div class="fconn"></div>
-      <div class="frow">
-        <div class="fnode"><span class="ico">🗂️</span><div><b>Zoho</b><span>CRM·Desk·FSM</span></div></div>
-        <div class="fnode"><span class="ico">💳</span><div><b>Authorize</b><span>.Net</span></div></div>
-      </div>
-      <div class="frow" style="margin-top:10px">
-        <div class="fnode"><span class="ico">📁</span><div><b>SharePoint</b><span>Documents</span></div></div>
-        <div class="fnode"><span class="ico">✉️</span><div><b>Email/WA</b><span>Messages</span></div></div>
-      </div>
-      <div class="fconn"></div>
-      <div class="fnode hl"><span class="ico">📊</span><div><b>Dashboard &amp; apps mobiles</b><span>Leads · SLA tickets · facturation · tournées techniciens · signature</span></div></div>
+    <div class="hero-prob">
+      <div class="quote" data-i18n="s1.quote">J'ai appelé trois fois, j'ai répété mon adresse à chaque fois, et ils m'ont demandé mon numéro de carte au téléphone…</div>
+      <div class="who"><span data-i18n="s1.who">Marie Dupont, syndic Résidence Le Parc — appel du 03/06</span></div>
     </div>
 
-    <div class="legend">
-      <span><i style="background:#fdf9ef;border:1.5px solid var(--gold)"></i>Nouveaux composants (IA &amp; interfaces)</span>
-      <span><i style="background:var(--navy)"></i>Hub — code sur mesure léger</span>
-      <span><i style="background:#fff;border:1.5px solid var(--line)"></i>Systèmes existants conservés</span>
+    <div class="compare">
+      <div class="compare-col before">
+        <h4>● <span data-i18n="s1.before">Aujourd'hui</span></h4>
+        <ul>
+          <li data-i18n="s1.b1">12 % d'appels manqués · ~115 k€/an</li>
+          <li data-i18n="s1.b2">Le client répète son info 2,4 min/appel</li>
+          <li data-i18n="s1.b3">Prélèvement refusé = 9 jours de retard</li>
+          <li data-i18n="s1.b4">Bons d'intervention papier perdus</li>
+          <li data-i18n="s1.b5">Leads after-hours = jamais rappelés</li>
+        </ul>
+      </div>
+      <div class="compare-col after">
+        <h4>● <span data-i18n="s1.after">Avec Léa</span></h4>
+        <ul>
+          <li data-i18n="s1.a1">95 % d'appels traités · 24/7</li>
+          <li data-i18n="s1.a2">Fiche client à l'écran en &lt; 1 seconde</li>
+          <li data-i18n="s1.a3">Lien sécurisé envoyé en 30 minutes</li>
+          <li data-i18n="s1.a4">PDF signé, archivé, daté GPS</li>
+          <li data-i18n="s1.a5">Lead chaud transféré sur le mobile de Dylan</li>
+        </ul>
+      </div>
     </div>
-    <p class="note">👇 Naviguez avec la barre du bas — chaque écran est interactif.</p>
+
+    <div class="roi">
+      <div class="title" data-i18n="s1.roi.title">Calculateur d'économies</div>
+      <div class="num"><span class="euro">€</span><span id="roiNum">156&nbsp;200</span></div>
+      <div class="sub" data-i18n="s1.roi.sub">Économies estimées la première année — réglez les curseurs</div>
+
+      <div class="slider-row">
+        <label><span data-i18n="s1.roi.calls">Appels entrants / jour</span> <b><span id="vCalls">100</span></b></label>
+        <input type="range" id="sCalls" min="30" max="300" value="100">
+      </div>
+      <div class="slider-row">
+        <label><span data-i18n="s1.roi.abandon">% d'appels manqués</span> <b><span id="vAb">12</span>%</b></label>
+        <input type="range" id="sAb" min="0" max="30" value="12">
+      </div>
+      <div class="slider-row">
+        <label><span data-i18n="s1.roi.dso">Retard de paiement moyen</span> <b><span id="vDso">12</span>j</b></label>
+        <input type="range" id="sDso" min="0" max="30" value="12">
+      </div>
+      <div class="slider-row">
+        <label><span data-i18n="s1.roi.leads">Leads perdus / an</span> <b><span id="vLeads">60</span></b></label>
+        <input type="range" id="sLeads" min="0" max="200" value="60">
+      </div>
+
+      <div class="breakdown">
+        <div><span data-i18n="s1.roi.b1">Récup. appels manqués</span> <b>€<span id="bCalls">68&nbsp;640</span></b></div>
+        <div><span data-i18n="s1.roi.b2">Friction "répétition"</span> <b>€<span id="bRepeat">17&nbsp;520</span></b></div>
+        <div><span data-i18n="s1.roi.b3">Récup. paiements</span> <b>€<span id="bDso">27&nbsp;000</span></b></div>
+        <div><span data-i18n="s1.roi.b4">Récup. leads</span> <b>€<span id="bLeads">32&nbsp;400</span></b></div>
+        <div><span data-i18n="s1.roi.b5">Admin POD digital</span> <b>€<span id="bPod">10&nbsp;640</span></b></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="s1.note">👉 <b>Touchez le bouton "Léa parle"</b> pour découvrir l'agent vocal IA.</p>
   </section>
 
-  <!-- ===== CALL SIMULATOR ===== -->
-  <section id="callflow">
+  <!-- ====== SECTION 2: LÉA SPEAKS ====== -->
+  <section id="lea">
     <div class="sec-h">
-      <div class="kicker">Démo interactive</div>
-      <h2>Simulateur d'appel — « Léa »</h2>
-      <p>Vous êtes l'appelant : touchez une réponse. Plus bas, voyez ce que le système fait tout seul.</p>
+      <div class="kicker" data-i18n="s2.kicker">Démo · Agent vocal IA</div>
+      <h2 data-i18n="s2.title">Léa, votre nouvelle réceptionniste</h2>
+      <p class="lead" data-i18n="s2.lead">Voix française, disponible 24/7. Elle qualifie, transfère, prend un message — et n'écrit jamais un numéro de carte.</p>
     </div>
-    <div class="sim-phone">
-      <div class="call-banner">
-        <div class="avatar">L</div>
-        <div><b>Léa — Atmosphère</b><small>en cours d'appel</small></div>
-        <div class="call-timer" id="callTimer">00:00</div>
+
+    <div class="lea-stage">
+      <div class="lea-banner">
+        <div class="lea-avatar" id="leaAvatar" onclick="speakLea()">L</div>
+        <b>Léa</b>
+        <small data-i18n="s2.role">Agent vocal IA · Atmosphère Diffusion</small>
+        <div><span class="lea-tap" id="leaTap" data-i18n="s2.tap">👆 Touchez Léa pour l'entendre parler</span></div>
+        <div class="wave-wrap" id="leaWave"><div class="wave"><span></span><span></span><span></span><span></span><span></span></div></div>
       </div>
-      <div class="convo" id="convo"></div>
-      <div class="choices" id="choices"></div>
+      <div class="tts-warn" id="ttsWarn"></div>
+      <div class="call-area">
+        <div class="convo" id="convo"></div>
+        <div class="choices" id="choices"></div>
+      </div>
     </div>
-    <div class="card syslog-card">
-      <h3>Coulisses du système <span class="pill gold">automatique</span></h3>
-      <div class="sub">Aucune action manuelle.</div>
-      <div id="syslog"><div class="empty-log">Les événements apparaîtront ici dès le début de l'appel…</div></div>
+
+    <div class="card-deep behind-card">
+      <h3 data-i18n="s2.behind">⚙️ Pendant ce temps, dans le système <span class="pill gold" data-i18n="s2.auto">automatique</span></h3>
+      <div class="sub" data-i18n="s2.behindSub">Aucune action manuelle. Aucune ressaisie.</div>
+      <div id="syslog"><div class="empty-log" data-i18n="s2.empty">Les événements apparaîtront ici dès le début de l'appel…</div></div>
       <div class="ctx" id="ctxCard"><h4 id="ctxTitle"></h4><div id="ctxRows"></div></div>
-      <div style="margin-top:14px"><button class="btn ghost" onclick="resetSim()">↻ Rejouer le scénario</button></div>
+      <div style="margin-top:14px"><button class="btn ghost" onclick="resetSim()" data-i18n="s2.replay">↻ Rejouer un autre scénario</button></div>
     </div>
   </section>
 
-  <!-- ===== DASHBOARD ===== -->
-  <section id="dashboard">
+  <!-- ====== SECTION 3: TEAM DASHBOARD ====== -->
+  <section id="team">
     <div class="sec-h">
-      <div class="kicker">Pilotage interne</div>
-      <h2>Dashboard Opérations</h2>
-      <p>Chaque contact devient une fiche suivie. Les minuteurs SLA défilent en temps réel.</p>
+      <div class="kicker" data-i18n="s3.kicker">Votre équipe</div>
+      <h2 data-i18n="s3.title">Un seul cockpit pour les 3 pôles</h2>
+      <p class="lead" data-i18n="s3.lead">Commercial · SAV · Paiements. Chaque appel devient une fiche suivie avec son compte à rebours.</p>
     </div>
+
+    <div class="live-counter">
+      <div class="lbl"><span class="dot"></span> <span data-i18n="s3.live">EN DIRECT · AUJOURD'HUI</span></div>
+      <div class="lc-grid">
+        <div class="it"><div class="v" id="liveCalls">12</div><div class="k" data-i18n="s3.lcCalls">appels traités</div></div>
+        <div class="it"><div class="v" id="liveLeads">4</div><div class="k" data-i18n="s3.lcLeads">leads qualifiés</div></div>
+        <div class="it"><div class="v">0</div><div class="k" data-i18n="s3.lcCards">numéros de carte au tél.</div></div>
+        <div class="it"><div class="v" id="liveTime">2h47<small></small></div><div class="k" data-i18n="s3.lcTime">de temps économisé</div></div>
+      </div>
+    </div>
+
     <div class="dseg" id="dseg">
-      <button data-pane="dp-sales" class="active">📈 Leads</button>
-      <button data-pane="dp-sav">🔧 SAV</button>
-      <button data-pane="dp-pay">💳 Paiements</button>
+      <button data-pane="dp-sales" class="active" data-i18n="s3.tab1">📈 Leads</button>
+      <button data-pane="dp-sav" data-i18n="s3.tab2">🔧 SAV</button>
+      <button data-pane="dp-pay" data-i18n="s3.tab3">💳 Paiements</button>
     </div>
 
     <div class="dpane active" id="dp-sales">
       <div class="card rec">
-        <div class="top"><div><div class="nm">Marie Dupont</div><div class="meta">Résidence Le Parc · Paris 15ᵉ</div></div><span class="pill green">Transféré</span></div>
-        <div class="body">2 vide-ordures, odeurs · reco AD'C Booster</div>
-        <div class="ln"><span>Source</span><span>📞 Appel → Léa</span></div>
-        <div class="ln"><span>Responsable</span><span>Dylan</span></div>
-        <div class="ln"><span>Prochaine étape</span><span>Devis avant vendredi</span></div>
+        <div class="top"><div><div class="nm">Marie Dupont</div><div class="meta">Résidence Le Parc · Paris 15ᵉ</div></div><span class="pill green" data-i18n="s3.transf">Transféré</span></div>
+        <div class="body" data-i18n="s3.rec1Body">2 vide-ordures · reco AD'C Booster</div>
+        <div class="ln"><span data-i18n="s3.src">Source</span><span>📞 <span data-i18n="s3.call">Appel</span> → Léa</span></div>
+        <div class="ln"><span data-i18n="s3.owner">Responsable</span><span>Dylan</span></div>
+        <div class="ln"><span data-i18n="s3.next">Prochaine étape</span><span data-i18n="s3.rec1Next">Devis avant vendredi</span></div>
       </div>
       <div class="card rec">
-        <div class="top"><div><div class="nm">Karim Benali</div><div class="meta">Fitness Club Olympe · Boulogne</div></div><span class="pill amber">Rappel &lt;1h</span></div>
-        <div class="body">Eau stagnante terrains · neutralisation</div>
-        <div class="ln"><span>Source</span><span>💬 Diagnostic web</span></div>
-        <div class="ln"><span>Responsable</span><span>Dylan</span></div>
-        <div class="ln"><span>Prochaine étape</span><span>Rappel 10:30</span></div>
+        <div class="top"><div><div class="nm">Karim Benali</div><div class="meta">Fitness Club Olympe · Boulogne</div></div><span class="pill amber" data-i18n="s3.rec2P">Rappel &lt;1h</span></div>
+        <div class="body" data-i18n="s3.rec2Body">Eau stagnante terrains · neutralisation</div>
+        <div class="ln"><span data-i18n="s3.src">Source</span><span>💬 <span data-i18n="s3.diag">Diagnostic web</span></span></div>
+        <div class="ln"><span data-i18n="s3.owner">Responsable</span><span>Dylan</span></div>
       </div>
       <div class="card rec">
-        <div class="top"><div><div class="nm">Hôtel Beaurivage</div><div class="meta">Direction · Deauville</div></div><span class="pill grey">Nouveau</span></div>
-        <div class="body">Signature olfactive lobby · AD'scent ×3</div>
-        <div class="ln"><span>Source</span><span>📞 Appel → Léa</span></div>
-        <div class="ln"><span>Responsable</span><span>Sophie</span></div>
+        <div class="top"><div><div class="nm">Hôtel Beaurivage</div><div class="meta">Direction · Deauville</div></div><span class="pill grey" data-i18n="s3.new">Nouveau</span></div>
+        <div class="body" data-i18n="s3.rec3Body">Signature olfactive lobby · AD'scent ×3</div>
+        <div class="ln"><span data-i18n="s3.owner">Responsable</span><span>Sophie</span></div>
       </div>
-      <div class="dfoot">Intake unique : les notes de Léa suivent le lead partout · <b>Zoho CRM</b></div>
+      <div class="dfoot"><span data-i18n="s3.foot1">Intake unique : Léa transmet le contexte à Dylan</span> · <b>Zoho CRM</b></div>
     </div>
 
     <div class="dpane" id="dp-sav">
       <div class="card rec">
-        <div class="top"><div><div class="nm">#T-2041 · Tour Horizon</div><div class="meta">AD'C Booster · local poubelles</div></div><span class="pill red">Critique</span></div>
-        <div class="body">Machine arrêtée, voyant rouge</div>
-        <div class="ln"><span>Rappel avant</span><span class="sla" data-mins="34">—</span></div>
-        <div class="ln"><span>Statut</span><span class="pill amber">Rappel en cours</span></div>
+        <div class="top"><div><div class="nm">#T-2041 · Tour Horizon</div><div class="meta">AD'C Booster · <span data-i18n="s3.savLoc">local poubelles</span></div></div><span class="pill red" data-i18n="s3.crit">Critique</span></div>
+        <div class="body" data-i18n="s3.sav1">Machine arrêtée, voyant rouge</div>
+        <div class="ln"><span data-i18n="s3.callback">Rappel avant</span><span class="sla" data-mins="34">—</span></div>
+        <div class="ln"><span data-i18n="s3.status">Statut</span><span class="pill amber" data-i18n="s3.recalling">Rappel en cours</span></div>
       </div>
       <div class="card rec">
-        <div class="top"><div><div class="nm">#T-2042 · Résidence Le Parc</div><div class="meta">AD'scent · hall A</div></div><span class="pill amber">Haute</span></div>
-        <div class="body">Recharge épuisée avant la date</div>
-        <div class="ln"><span>Rappel avant</span><span class="sla" data-mins="96">—</span></div>
-        <div class="ln"><span>Statut</span><span class="pill grey">Nouveau</span></div>
+        <div class="top"><div><div class="nm">#T-2042 · Résidence Le Parc</div><div class="meta">AD'scent · hall A</div></div><span class="pill amber" data-i18n="s3.high">Haute</span></div>
+        <div class="body" data-i18n="s3.sav2">Recharge épuisée avant la date</div>
+        <div class="ln"><span data-i18n="s3.callback">Rappel avant</span><span class="sla" data-mins="96">—</span></div>
+        <div class="ln"><span data-i18n="s3.status">Statut</span><span class="pill grey" data-i18n="s3.new">Nouveau</span></div>
       </div>
       <div class="card rec">
-        <div class="top"><div><div class="nm">#T-2038 · Hôtel Beaurivage</div><div class="meta">AD'scent · étage 2</div></div><span class="pill blue">Normale</span></div>
-        <div class="body">Intensité de parfum trop forte</div>
-        <div class="ln"><span>Rappel avant</span><span class="sla ok" data-done="1">✓ tenu</span></div>
-        <div class="ln"><span>Statut</span><span class="pill green">Résolu · bon signé 📄</span></div>
+        <div class="top"><div><div class="nm">#T-2038 · Hôtel Beaurivage</div><div class="meta">AD'scent · <span data-i18n="s3.floor">étage 2</span></div></div><span class="pill blue" data-i18n="s3.normal">Normale</span></div>
+        <div class="body" data-i18n="s3.sav3">Intensité de parfum trop forte</div>
+        <div class="ln"><span data-i18n="s3.callback">Rappel avant</span><span class="sla ok" data-done="1" data-i18n="s3.held">✓ tenu</span></div>
+        <div class="ln"><span data-i18n="s3.status">Statut</span><span class="pill green"><span data-i18n="s3.resolved">Résolu · bon signé</span> 📄</span></div>
       </div>
-      <div class="dfoot">Le standard crée le ticket, l'équipe rappelle <b>avant l'échéance</b> · escalade auto si dépassée</div>
+      <div class="dfoot"><span data-i18n="s3.foot2a">Le standard crée le ticket, l'équipe rappelle</span> <b data-i18n="s3.foot2b">avant l'échéance</b> · <span data-i18n="s3.foot2c">escalade auto</span></div>
     </div>
 
     <div class="dpane" id="dp-pay">
       <div class="card rec">
-        <div class="top"><div><div class="nm">#F-311 · Tour Horizon</div><div class="meta">Contrat mensuel · 189,00 €</div></div><span class="pill amber">Attente</span></div>
-        <div class="body">Carte expirée — prélèvement refusé</div>
-        <div class="ln"><span>Action</span><span>🔗 Lien sécurisé (WhatsApp)</span></div>
+        <div class="top"><div><div class="nm">#F-311 · Tour Horizon</div><div class="meta"><span data-i18n="s3.monthly">Contrat mensuel</span> · 189,00 €</div></div><span class="pill amber" data-i18n="s3.waiting">Attente</span></div>
+        <div class="body" data-i18n="s3.pay1">Carte expirée — prélèvement refusé</div>
+        <div class="ln"><span data-i18n="s3.action">Action</span><span>🔗 <span data-i18n="s3.secLink">Lien sécurisé</span> (WhatsApp)</span></div>
       </div>
       <div class="card rec">
-        <div class="top"><div><div class="nm">#F-313 · Clinique Pasteur</div><div class="meta">Contrat annuel · 2 268,00 €</div></div><span class="pill blue">Promesse</span></div>
-        <div class="body">Chèque posté — promesse de règlement</div>
-        <div class="ln"><span>Action</span><span>📅 Relance auto le 20/06</span></div>
+        <div class="top"><div><div class="nm">#F-313 · Clinique Pasteur</div><div class="meta"><span data-i18n="s3.annual">Contrat annuel</span> · 2 268,00 €</div></div><span class="pill blue" data-i18n="s3.promise">Promesse</span></div>
+        <div class="body" data-i18n="s3.pay2">Chèque posté — promesse de règlement</div>
+        <div class="ln"><span data-i18n="s3.action">Action</span><span>📅 <span data-i18n="s3.autoReminder">Relance auto</span> 20/06</span></div>
       </div>
       <div class="card rec">
-        <div class="top"><div><div class="nm">#F-309 · Lucie Marchand</div><div class="meta">Parfumaire · 69 €/mois</div></div><span class="pill green">Régularisé</span></div>
-        <div class="body">Mise à jour carte abonnement recharges</div>
-        <div class="ln"><span>Action</span><span>🔗 Lien Authorize.Net — payé ✓</span></div>
+        <div class="top"><div><div class="nm">#F-309 · Lucie Marchand</div><div class="meta">Parfumaire · 69 €/<span data-i18n="s3.mo">mois</span></div></div><span class="pill green" data-i18n="s3.settled">Régularisé</span></div>
+        <div class="body" data-i18n="s3.pay3">Mise à jour carte abonnement recharges</div>
+        <div class="ln"><span data-i18n="s3.action">Action</span><span>🔗 Authorize.Net — <span data-i18n="s3.paid">payé</span> ✓</span></div>
       </div>
-      <div class="dfoot"><b>Conformité :</b> aucun numéro de carte par téléphone — liens sécurisés uniquement</div>
+      <div class="dfoot"><b data-i18n="s3.compliance">Conformité :</b> <span data-i18n="s3.foot3">aucun numéro de carte par téléphone — liens sécurisés uniquement</span></div>
     </div>
   </section>
 
-  <!-- ===== MOBILE APPS ===== -->
-  <section id="mobile">
+  <!-- ====== SECTION 4: ON THE GROUND ====== -->
+  <section id="ground">
     <div class="sec-h">
-      <div class="kicker">Sur le terrain</div>
-      <h2>Apps mobiles &amp; signature</h2>
-      <p>Trois écrans légers. Essayez la signature dans l'onglet « Bon ».</p>
+      <div class="kicker" data-i18n="s4.kicker">Sur le terrain</div>
+      <h2 data-i18n="s4.title">Vos techniciens, sans papier</h2>
+      <p class="lead" data-i18n="s4.lead">Tournée du jour, signature digitale du client, archivage automatique. Essayez la signature ci-dessous.</p>
     </div>
+
     <div class="tabset" id="mtabs">
-      <button data-tab="mt-sales" class="active">📈 Dylan</button>
-      <button data-tab="mt-tech">🔧 Technicien</button>
-      <button data-tab="mt-pod">📝 Bon signé</button>
+      <button data-tab="mt-sales" class="active" data-i18n="s4.tabSales">📈 Dylan</button>
+      <button data-tab="mt-tech" data-i18n="s4.tabTech">🔧 Technicien</button>
+      <button data-tab="mt-pod" data-i18n="s4.tabPod">📝 Bon signé</button>
     </div>
 
     <div class="mtab active" id="mt-sales">
       <div class="demo-phone"><div class="demo-screen">
-        <div class="demo-head">📈 Espace Commercial<small>Connecté : Dylan</small></div>
+        <div class="demo-head" data-i18n="s4.salesHead">📈 Espace Commercial<small>Connecté : Dylan</small></div>
         <div class="push">
-          <div class="app"><span>Atmosphère · Lead chaud</span><span>à l'instant</span></div>
-          <b>📞 Appel transféré par Léa</b>
-          <p>Marie Dupont — Résidence Le Parc, Paris 15ᵉ. Service mensuel pour 2 vide-ordures (odeurs). Reco : AD'C Booster.</p>
+          <div class="app"><span data-i18n="s4.pushApp">Atmosphère · Lead chaud</span><span data-i18n="s4.now">à l'instant</span></div>
+          <b data-i18n="s4.pushTitle">📞 Appel transféré par Léa</b>
+          <p data-i18n="s4.pushBody">Marie Dupont — Résidence Le Parc, Paris 15ᵉ. Service mensuel pour 2 vide-ordures (odeurs). Reco : AD'C Booster.</p>
         </div>
         <div class="ld">
-          <h5>Fiche lead — L-1042</h5>
-          <div class="fl"><span>Contact</span><span>M. Dupont · 06 12 34 56 78</span></div>
+          <h5 data-i18n="s4.leadCard">Fiche lead — L-1042</h5>
+          <div class="fl"><span data-i18n="s4.contact">Contact</span><span>M. Dupont · 06 12 34 56 78</span></div>
           <div class="fl"><span>Email</span><span>m.dupont@leparc.fr</span></div>
-          <div class="fl"><span>Reco IA</span><span>AD'C Booster + mensuel</span></div>
-          <div class="fl"><span>Notes de Léa</span><span>Décideuse · budget OK</span></div>
-          <div class="qa"><button class="primary">✓ Devis</button><button>📅 Rappel</button><button>🎙 Note</button></div>
+          <div class="fl"><span data-i18n="s4.aiReco">Reco IA</span><span>AD'C Booster + <span data-i18n="s4.mensuel">mensuel</span></span></div>
+          <div class="fl"><span data-i18n="s4.notes">Notes de Léa</span><span data-i18n="s4.notesV">Décideuse · budget OK</span></div>
+          <div class="qa">
+            <button class="primary" data-i18n="s4.quote">✓ Devis</button>
+            <button data-i18n="s4.callback">📅 Rappel</button>
+            <button data-i18n="s4.note">🎙 Note</button>
+          </div>
         </div>
       </div></div>
-      <p class="note"><b>Dylan</b> a tout le contexte avant de décrocher.</p>
+      <p class="note"><b>Dylan</b> <span data-i18n="s4.noteSales">a tout le contexte avant de décrocher.</span></p>
     </div>
 
     <div class="mtab" id="mt-tech">
       <div class="demo-phone"><div class="demo-screen">
-        <div class="demo-head">🔧 Ma tournée — ven. 13 juin<small>Connecté : Karl</small></div>
-        <div style="height:10px"></div>
-        <div class="route"><div class="hr">08:30</div><div><b>Tour Horizon — La Défense</b><small>#T-2041 · panne voyant</small></div><div class="st"><span class="pill green">✓ Fait</span></div></div>
-        <div class="route"><div class="hr">10:15</div><div><b>Résidence Le Parc</b><small>#T-2042 · recharge Thé Noir</small></div><div class="st"><span class="pill amber">En cours</span></div></div>
-        <div class="route"><div class="hr">14:00</div><div><b>Clinique Pasteur — Neuilly</b><small>Visite mensuelle</small></div><div class="st"><span class="pill grey">À venir</span></div></div>
+        <div class="demo-head"><span data-i18n="s4.techHead">🔧 Ma tournée</span> — ven. 13 juin<small data-i18n="s4.techConn">Connecté : Karl</small></div>
+        <div style="height:8px"></div>
+        <div class="route"><div class="hr">08:30</div><div><b>Tour Horizon — La Défense</b><small>#T-2041 · <span data-i18n="s4.r1">panne voyant</span></small></div><div class="st"><span class="pill green" data-i18n="s4.done">✓ Fait</span></div></div>
+        <div class="route"><div class="hr">10:15</div><div><b>Résidence Le Parc</b><small>#T-2042 · <span data-i18n="s4.r2">recharge Thé Noir</span></small></div><div class="st"><span class="pill amber" data-i18n="s4.inprog">En cours</span></div></div>
+        <div class="route"><div class="hr">14:00</div><div><b>Clinique Pasteur — Neuilly</b><small data-i18n="s4.r3">Visite mensuelle</small></div><div class="st"><span class="pill grey" data-i18n="s4.upcoming">À venir</span></div></div>
         <div class="ld" style="margin-top:6px">
-          <h5>Site en cours — accès</h5>
-          <div class="fl"><span>Accès</span><span>Code 4512B · M. Costa</span></div>
-          <div class="fl"><span>Historique</span><span>Recharge anticipée (chaleur)</span></div>
-          <div class="qa"><button class="primary">▶ Démarrer</button><button>🧭 Itinéraire</button></div>
+          <h5 data-i18n="s4.siteAccess">Site en cours — accès</h5>
+          <div class="fl"><span data-i18n="s4.code">Accès</span><span>Code 4512B · M. Costa</span></div>
+          <div class="fl"><span data-i18n="s4.history">Historique</span><span data-i18n="s4.histV">Recharge anticipée (chaleur)</span></div>
+          <div class="qa">
+            <button class="primary" data-i18n="s4.start">▶ Démarrer</button>
+            <button data-i18n="s4.route">🧭 Itinéraire</button>
+          </div>
         </div>
       </div></div>
-      <p class="note"><b>Technicien</b> · tournée Zoho FSM, plus de papier.</p>
+      <p class="note"><b data-i18n="s4.tech">Technicien</b> · <span data-i18n="s4.fsm">tournée Zoho FSM, plus de papier.</span></p>
     </div>
 
     <div class="mtab" id="mt-pod">
       <div class="demo-phone"><div class="demo-screen">
-        <div class="demo-head">📝 Bon d'intervention — #T-2042<small>Résidence Le Parc · hall A</small></div>
+        <div class="demo-head"><span data-i18n="s4.podHead">📝 Bon d'intervention</span> — #T-2042<small>Résidence Le Parc · hall A</small></div>
         <div class="pod" id="podForm">
           <div class="pod-check">
-            <label><input type="checkbox" checked> Recharge « Thé Noir » 500 ml installée</label>
-            <label><input type="checkbox" checked> Buse micronébulisation nettoyée</label>
-            <label><input type="checkbox" checked> Programmation vérifiée (7j/7)</label>
-            <label><input type="checkbox"> Photo du local jointe</label>
+            <label><input type="checkbox" checked> <span data-i18n="s4.c1">Recharge « Thé Noir » 500 ml installée</span></label>
+            <label><input type="checkbox" checked> <span data-i18n="s4.c2">Buse micronébulisation nettoyée</span></label>
+            <label><input type="checkbox" checked> <span data-i18n="s4.c3">Programmation vérifiée (7j/7)</span></label>
+            <label><input type="checkbox"> <span data-i18n="s4.c4">Photo du local jointe</span></label>
           </div>
           <canvas id="sigpad"></canvas>
-          <div class="sig-hint">✍️ Signature du client — <b>dessinez ici au doigt</b></div>
-          <button class="btn gold" onclick="validatePod()" style="margin-bottom:8px">Valider l'intervention</button>
-          <button class="btn ghost" onclick="clearSig()">Effacer</button>
+          <div class="sig-hint" data-i18n="s4.sigHint">✍️ Signature du client — dessinez ici au doigt</div>
+          <button class="btn gold" onclick="validatePod()" style="margin-bottom:8px" data-i18n="s4.validate">Valider l'intervention</button>
+          <button class="btn ghost" onclick="clearSig()" data-i18n="s4.clear">Effacer</button>
         </div>
         <div class="pod-done" id="podDone">
-          <div class="ok">✓</div>
-          <b>Intervention validée — 10:47</b>
-          <p>📍 Géolocalisation enregistrée<br>📄 PDF archivé : SharePoint ›<br><b>Le Parc / Bons / 2026 / 06</b><br>✉️ Copie envoyée (email + WhatsApp)<br>🎫 Ticket #T-2042 clôturé</p>
-          <button class="btn ghost" onclick="resetPod()" style="margin-top:14px">↻ Refaire</button>
+          <div class="pdf-preview">
+            <div class="pdf-cartouche">
+              <b>Atmosphère Diffusion</b>
+              <small data-i18n="s4.pdfSub">Bon d'intervention · Technologie brevetée</small>
+            </div>
+            <div class="pdf-title" data-i18n="s4.pdfTitle">Procès-verbal de service</div>
+            <div class="pdf-row"><span data-i18n="s4.pdfRow1">N° intervention</span><span>T-2042</span></div>
+            <div class="pdf-row"><span data-i18n="s4.pdfRow2">Date</span><span id="pdfDate">13/06/2026 · 10h47</span></div>
+            <div class="pdf-row"><span data-i18n="s4.pdfRow3">Site</span><span>Résidence Le Parc · Hall A</span></div>
+            <div class="pdf-row"><span data-i18n="s4.pdfRow4">Technicien</span><span>Karl Moreno</span></div>
+            <div class="pdf-row"><span data-i18n="s4.pdfRow5">Machine</span><span>AD'scent · n°4892</span></div>
+            <div class="pdf-checks" style="margin-top:8px">
+              <div data-i18n="s4.pdfC1">Recharge « Thé Noir » 500 ml installée</div>
+              <div data-i18n="s4.pdfC2">Buse micronébulisation nettoyée</div>
+              <div data-i18n="s4.pdfC3">Programmation vérifiée 7j/7 · 8h–20h</div>
+            </div>
+            <div class="pdf-sig-block">
+              <div>
+                <div class="lab" data-i18n="s4.pdfSig">Signature client</div>
+                <div class="pdf-sig-img"><canvas id="pdfSig" width="280" height="80"></canvas></div>
+                <div class="val" style="margin-top:3px">Mme Dupont</div>
+              </div>
+              <div>
+                <div class="lab" data-i18n="s4.pdfTime">Horodatage</div>
+                <div class="val">13/06/2026<br>10:47:23</div>
+                <div class="lab" style="margin-top:8px">GPS</div>
+                <div class="val">48.842°N 2.290°E<br>±5m</div>
+              </div>
+            </div>
+            <div class="pdf-meta">
+              <span>Atmosphère Diffusion SAS · RCS Paris</span>
+              <span>p.1/1</span>
+            </div>
+          </div>
+          <div class="archived">
+            <b data-i18n="s4.archTitle">✓ Archivage automatique terminé</b>
+            <ul>
+              <li data-i18n="s4.arch1">📁 SharePoint › Le Parc / Bons / 2026 / 06</li>
+              <li data-i18n="s4.arch2">📧 Copie envoyée par email + WhatsApp</li>
+              <li data-i18n="s4.arch3">🎫 Ticket #T-2042 clôturé dans Zoho</li>
+              <li data-i18n="s4.arch4">📅 Prochaine visite planifiée le 11/07</li>
+            </ul>
+          </div>
+          <button class="btn ghost" onclick="resetPod()" style="margin-top:12px" data-i18n="s4.redo">↻ Refaire</button>
         </div>
       </div></div>
-      <p class="note"><b>Preuve numérique</b> · signature, horodatage, archivage auto.</p>
+      <p class="note"><b data-i18n="s4.pod">Preuve numérique</b> · <span data-i18n="s4.podSub">signature, horodatage, archivage auto.</span></p>
     </div>
   </section>
 
-  <!-- ===== DIAGNOSTIC ===== -->
-  <section id="diagnostic">
+  <!-- ====== SECTION 5: CUSTOMERS ====== -->
+  <section id="customers">
     <div class="sec-h">
-      <div class="kicker">Tunnel « problèmes d'odeurs »</div>
-      <h2>Diagnostic Odeurs IA</h2>
-      <p>Le prospect décrit son odeur, l'IA recommande la solution et crée un lead qualifié. Essayez 👇</p>
+      <div class="kicker" data-i18n="s5.kicker">Vos clients</div>
+      <h2 data-i18n="s5.title">Informés, conseillés, jamais relancés en panique</h2>
+      <p class="lead" data-i18n="s5.lead">WhatsApp et email pour les notifications. Un assistant IA sur le site pour qualifier les leads "odeurs".</p>
     </div>
-    <div class="chat">
-      <div class="chat-head">
-        <div class="avatar">A</div>
-        <div><b>Assistant Atmosphère</b><small>Diagnostic en quelques secondes</small></div>
+
+    <div class="touch-tabs" id="ttabs">
+      <button data-pane="tp-notif" class="active" data-i18n="s5.tabNotif">💬 Notifications</button>
+      <button data-pane="tp-diag" data-i18n="s5.tabDiag">🧪 Diagnostic odeurs</button>
+    </div>
+
+    <div class="touch-pane active" id="tp-notif">
+      <div class="wa">
+        <div class="wa-head">🟢 Atmosphère Diffusion · WhatsApp Business</div>
+        <div class="wa-body">
+          <div class="wa-day" data-i18n="s5.day1">Mardi 10 juin</div>
+          <div class="wa-msg" data-i18n="s5.m1">Bonjour Mme Dupont 👋 Votre visite est confirmée pour le <b>vendredi 13 juin entre 10h et 12h</b>.<span class="when">09:00 ✓✓</span></div>
+          <div class="wa-day" data-i18n="s5.day2">Jeudi 12 juin</div>
+          <div class="wa-msg" data-i18n="s5.m2">Rappel : <b>Karl</b> passera demain entre 10h et 12h pour la recharge « Thé Noir ». 🌿<span class="when">17:30 ✓✓</span></div>
+          <div class="wa-day" data-i18n="s5.day3">Vendredi 13 juin</div>
+          <div class="wa-msg" data-i18n="s5.m3">🚗 Karl est en route — arrivée estimée <b>10h15</b>.<span class="when">09:48 ✓✓</span></div>
+          <div class="wa-msg" data-i18n="s5.m4">✅ Intervention terminée à 10h47. Bon signé : <b>📄 Bon-T2042.pdf</b>. Prochaine visite : <b>11 juillet</b>.<span class="when">10:49 ✓✓</span></div>
+          <div class="wa-msg" data-i18n="s5.m5">💳 Le règlement de juin n'a pas pu être prélevé (carte expirée). Mettez à jour en 1 min : <b>pay.atmosphere.fr/x8Kq2</b><span class="when">11:02 ✓✓</span></div>
+        </div>
       </div>
-      <div class="chat-body" id="chatBody"></div>
-      <div class="chat-foot" id="chatFoot"></div>
+      <div class="card email">
+        <div class="email-bar"><b>service@atmospherediffusion.com</b><div><b data-i18n="s5.emailObj">Objet :</b> <span data-i18n="s5.emailSub">Votre intervention du 13 juin — bon signé</span></div></div>
+        <div class="email-body">
+          <div class="ebrand">Atmosphère Diffusion</div>
+          <p data-i18n="s5.emailHi">Bonjour Madame Dupont,</p>
+          <p data-i18n="s5.emailBody">Notre technicien Karl est intervenu ce jour à la <b>Résidence Le Parc (hall A)</b>. Résumé ci-dessous, bon signé en pièce jointe.</p>
+          <div class="ebox">
+            <div><span data-i18n="s5.eb1">Intervention</span><span>#T-2042 · <span data-i18n="s5.recharge">recharge</span></span></div>
+            <div><span data-i18n="s5.eb2">Parfum</span><span>Thé Noir · 500 ml</span></div>
+            <div><span data-i18n="s5.eb3">Fin</span><span>10h47 · <span data-i18n="s5.signedBy">signé Mme Dupont</span></span></div>
+            <div><span data-i18n="s5.eb4">Prochaine visite</span><span data-i18n="s5.nextDate">vendredi 11 juillet</span></div>
+          </div>
+          <p>📎 <b>Bon-intervention-T2042.pdf</b></p>
+        </div>
+      </div>
     </div>
-    <div class="card scn-card">
-      <h3>Classification automatique</h3>
-      <div class="sub">L'IA range chaque demande dans un scénario maîtrisé :</div>
-      <div class="scn" id="scn-chute"><span class="ico">🗑️</span> Vide-ordures / local poubelles</div>
-      <div class="scn" id="scn-eau"><span class="ico">💧</span> Eau stagnante / terrains</div>
-      <div class="scn" id="scn-drain"><span class="ico">🚿</span> Canalisations / bacs à graisse</div>
-      <div class="scn" id="scn-amb"><span class="ico">🌸</span> Ambiance &amp; signature olfactive</div>
-      <div class="leadc" id="leadCreated">
-        <div class="ctx" style="display:block;margin-top:14px">
-          <h4>✅ Lead L-1043 créé — web · diagnostic</h4>
-          <div class="row"><span>Scénario</span><span id="lcScn">—</span></div>
-          <div class="row"><span>Reco produit</span><span id="lcReco">—</span></div>
-          <div class="row"><span>Affecté à</span><span>Dylan · rappel &lt;1h ⏱</span></div>
+
+    <div class="touch-pane" id="tp-diag">
+      <div class="chat">
+        <div class="chat-head">
+          <div class="avatar">A</div>
+          <div><b data-i18n="s5.diagBot">Assistant Atmosphère</b><small data-i18n="s5.diagSub">Diagnostic en quelques secondes</small></div>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-foot" id="chatFoot"></div>
+      </div>
+      <div class="card scn-card">
+        <h3 data-i18n="s5.classify">Classification automatique</h3>
+        <div class="sub" data-i18n="s5.classifySub">L'IA range chaque demande dans un scénario maîtrisé :</div>
+        <div class="scn" id="scn-chute"><span class="ico">🗑️</span> <span data-i18n="s5.scn1">Vide-ordures / local poubelles</span></div>
+        <div class="scn" id="scn-eau"><span class="ico">💧</span> <span data-i18n="s5.scn2">Eau stagnante / terrains</span></div>
+        <div class="scn" id="scn-drain"><span class="ico">🚿</span> <span data-i18n="s5.scn3">Canalisations / bacs à graisse</span></div>
+        <div class="scn" id="scn-amb"><span class="ico">🌸</span> <span data-i18n="s5.scn4">Ambiance &amp; signature olfactive</span></div>
+        <div class="leadc" id="leadCreated">
+          <div class="ctx" style="display:block;margin-top:14px">
+            <h4 data-i18n="s5.leadCreated">✅ Lead L-1043 créé — web · diagnostic</h4>
+            <div class="row"><span data-i18n="s5.scenario">Scénario</span><span id="lcScn">—</span></div>
+            <div class="row"><span data-i18n="s5.recoProd">Reco produit</span><span id="lcReco">—</span></div>
+            <div class="row"><span data-i18n="s5.assignedTo">Affecté à</span><span>Dylan · <span data-i18n="s5.callback1h">rappel &lt;1h</span> ⏱</span></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== NOTIFICATIONS ===== -->
-  <section id="notifications">
+  <!-- ====== SECTION 6: PLAN & PRICING ====== -->
+  <section id="plan">
     <div class="sec-h">
-      <div class="kicker">Communication auto</div>
-      <h2>Informé avant, pendant, après</h2>
-      <p>Chaque étape déclenche le bon message, sur le canal préféré du client.</p>
+      <div class="kicker" data-i18n="s6.kicker">Comment on y arrive</div>
+      <h2 data-i18n="s6.title">4 phases, premiers résultats à 6 semaines</h2>
+      <p class="lead" data-i18n="s6.lead">Chaque phase livre de la valeur seule. Décision Go/No-Go entre chaque, basée sur les KPIs.</p>
     </div>
-    <div class="wa">
-      <div class="wa-head">🟢 Atmosphère Diffusion · WhatsApp Business</div>
-      <div class="wa-body">
-        <div class="wa-day">Mardi 10 juin</div>
-        <div class="wa-msg">Bonjour Mme Dupont 👋 Votre visite est confirmée pour le <b>vendredi 13 juin entre 10h et 12h</b>. Pour modifier : répondez.<span class="when">09:00 ✓✓</span></div>
-        <div class="wa-day">Jeudi 12 juin</div>
-        <div class="wa-msg">Rappel : notre technicien <b>Karl</b> passera demain entre 10h et 12h pour votre recharge « Thé Noir ». 🌿<span class="when">17:30 ✓✓</span></div>
-        <div class="wa-day">Vendredi 13 juin</div>
-        <div class="wa-msg">🚗 Karl est en route — arrivée estimée <b>10h15</b>. Suivre : atmosphere.fr/s/T2042<span class="when">09:48 ✓✓</span></div>
-        <div class="wa-msg">✅ Intervention terminée à 10h47. Bon signé : <b>📄 Bon-T2042.pdf</b>. Prochaine visite : <b>11 juillet</b>.<span class="when">10:49 ✓✓</span></div>
-        <div class="wa-msg">💳 Le règlement de juin n'a pas pu être prélevé (carte expirée). Mettez à jour en 1 min : <b>pay.atmosphere.fr/x8Kq2</b><span class="when">11:02 ✓✓</span></div>
-      </div>
-    </div>
-    <div class="card email">
-      <div class="email-bar"><b>service@atmospherediffusion.com</b><div><b>Objet :</b> Votre intervention du 13 juin — bon signé</div></div>
-      <div class="email-body">
-        <div class="ebrand">Atmosphère Diffusion</div>
-        <p>Bonjour Madame Dupont,</p>
-        <p>Notre technicien Karl est intervenu ce jour à la <b>Résidence Le Parc (hall A)</b>. Résumé ci-dessous, bon signé en pièce jointe.</p>
-        <div class="ebox">
-          <div><span>Intervention</span><span>#T-2042 · recharge</span></div>
-          <div><span>Parfum</span><span>Thé Noir · 500 ml</span></div>
-          <div><span>Fin</span><span>10h47 · signé Mme Dupont</span></div>
-          <div><span>Prochaine visite</span><span>vendredi 11 juillet</span></div>
-        </div>
-        <p>📎 <b>Bon-intervention-T2042.pdf</b> (archivé dans votre dossier).</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== ROADMAP ===== -->
-  <section id="roadmap">
-    <div class="sec-h">
-      <div class="kicker">Mise en œuvre</div>
-      <h2>Feuille de route</h2>
-      <p>4 phases. Chacune livre de la valeur seule. Premiers résultats sous 4 semaines.</p>
-    </div>
     <div class="card phase"><div class="pn">1</div>
-      <div class="weeks">Semaines 1–4</div><h3>Socle téléphonie &amp; CRM</h3>
-      <div class="goal">Chaque appel routé, identifié, historisé.</div>
-      <ul><li>Routage 3 pôles dans Net2Phone</li><li>Fiche client à l'écran sur appel entrant</li><li>Nettoyage de la base clients</li><li>Synchro Shopify → Zoho</li></ul>
+      <div class="weeks" data-i18n="s6.p1w">Semaines 1–2 · Discovery</div>
+      <h3 data-i18n="s6.p1t">Cadrage &amp; baseline</h3>
+      <div class="goal" data-i18n="s6.p1g">Ateliers, audit données Zoho, test SIP Net2Phone, DPIA, KPIs baseline.</div>
+      <ul>
+        <li data-i18n="s6.p1l1">Solution Design v2 signé</li>
+        <li data-i18n="s6.p1l2">Conformité GDPR & DPIA</li>
+        <li data-i18n="s6.p1l3">Plan de formation par rôle</li>
+      </ul>
+      <div class="price"><span data-i18n="s6.fixed">Forfait fixe</span><span>19 000 €</span></div>
     </div>
+
     <div class="card phase"><div class="pn">2</div>
-      <div class="weeks">Semaines 4–8</div><h3>Agent IA « Léa » &amp; paiements</h3>
-      <div class="goal">L'IA répond ; zéro carte par téléphone.</div>
-      <ul><li>Voix IA en débordement puis en façade</li><li>Transfert chaud + fiche contexte</li><li>Liens de paiement sécurisés</li><li>Tickets facturation automatiques</li></ul>
+      <div class="weeks" data-i18n="s6.p2w">Semaines 3–10 · MVP</div>
+      <h3 data-i18n="s6.p2t">Léa en débordement &amp; dunning auto</h3>
+      <div class="goal" data-i18n="s6.p2g">Prouve le ROI en 8 semaines. Léa en after-hours, hygiène Zoho, lien sécurisé sur prélèvement refusé.</div>
+      <ul>
+        <li data-i18n="s6.p2l1">Caller-ID Net2Phone → fiche Zoho</li>
+        <li data-i18n="s6.p2l2">Léa après-heures (voix FR ElevenLabs)</li>
+        <li data-i18n="s6.p2l3">Webhook Authorize.Net + lien sécurisé</li>
+        <li data-i18n="s6.p2l4">3 files SLA Zoho Desk</li>
+      </ul>
+      <div class="price"><span data-i18n="s6.fixed">Forfait fixe</span><span>65 000 €</span></div>
     </div>
+
     <div class="card phase"><div class="pn">3</div>
-      <div class="weeks">Semaines 8–12</div><h3>Terrain : tournées &amp; signature</h3>
-      <div class="goal">Fin du papier, client informé à chaque étape.</div>
-      <ul><li>Tournées techniciens (Zoho FSM)</li><li>Rappels J-3 / J-1 / en route / fait</li><li>Bon signé sur mobile</li><li>Archivage auto SharePoint</li></ul>
+      <div class="weeks" data-i18n="s6.p3w">Semaines 11–20 · Industrialisation</div>
+      <h3 data-i18n="s6.p3t">Léa en façade · POD digital · FSM</h3>
+      <div class="goal" data-i18n="s6.p3g">Cutover voix progressif, tournées techniciens, signature client.</div>
+      <ul>
+        <li data-i18n="s6.p3l1">Voice Léa en primaire (shadow → 100%)</li>
+        <li data-i18n="s6.p3l2">POD PWA + archivage SharePoint</li>
+        <li data-i18n="s6.p3l3">Praxedo ou Zoho FSM (selon test FR)</li>
+        <li data-i18n="s6.p3l4">10 templates WhatsApp + email</li>
+        <li data-i18n="s6.p3l5">Migration Stripe Billing 50%</li>
+      </ul>
+      <div class="price"><span data-i18n="s6.fixed">Forfait fixe</span><span>95 000 €</span></div>
     </div>
+
     <div class="card phase"><div class="pn">4</div>
-      <div class="weeks">Semaines 12–16</div><h3>Croissance : diagnostic &amp; cockpit</h3>
-      <div class="goal">Nouveau tunnel de leads + pilotage unifié.</div>
-      <ul><li>Assistant Diagnostic Odeurs</li><li>Pages par scénario</li><li>Dashboard cockpit multi-pôles</li><li>Résumé IA de chaque appel</li></ul>
+      <div class="weeks" data-i18n="s6.p4w">Semaines 21–26 · Croissance</div>
+      <h3 data-i18n="s6.p4t">Funnel "diagnostic odeurs" &amp; cockpit</h3>
+      <div class="goal" data-i18n="s6.p4g">Nouveau tunnel de leads B2B + résumé IA chaque appel.</div>
+      <ul>
+        <li data-i18n="s6.p4l1">Assistant odeurs (4 scénarios)</li>
+        <li data-i18n="s6.p4l2">Pages d'atterrissage par scénario</li>
+        <li data-i18n="s6.p4l3">Dashboard cockpit multi-pôles</li>
+        <li data-i18n="s6.p4l4">Résumé IA de chaque appel</li>
+      </ul>
+      <div class="price" style="font-size:11.5px;color:var(--ink-muted)"><span data-i18n="s6.includedPh3">Inclus dans la Phase 3 / Build Full</span><span></span></div>
     </div>
-    <p class="note">Prototype de validation — données fictives.</p>
+
+    <div class="invest">
+      <div class="kicker" data-i18n="s6.investK">Engagement année 1</div>
+      <h3 data-i18n="s6.investT">Investissement total</h3>
+      <div class="sub" data-i18n="s6.investS">Tout compris : Discovery + Build + Run · Pass-through usage au coût + 10%</div>
+      <div class="row"><span>Discovery & Design</span><span>19 000 €</span></div>
+      <div class="row"><span>Build MVP</span><span>65 000 €</span></div>
+      <div class="row"><span>Build Phases 3-4</span><span>95 000 €</span></div>
+      <div class="row"><span data-i18n="s6.run">Run / Managed AI (12 mois)</span><span>45 600 €</span></div>
+      <div class="row total"><span data-i18n="s6.total">Total Année 1</span><span>~225 k€ HT</span></div>
+    </div>
+
+    <p class="note"><b data-i18n="s6.payback">Payback &lt; 9 mois</b> · <span data-i18n="s6.roi">ROI ~2× année 1, ~3,5× année 2</span></p>
+  </section>
+
+  <!-- ====== SECTION 7: ARCHITECTURE (for the CTO) ====== -->
+  <section id="arch">
+    <div class="sec-h">
+      <div class="kicker" data-i18n="s7.kicker">Pour votre DSI</div>
+      <h2 data-i18n="s7.title">Sous le capot</h2>
+      <p class="lead" data-i18n="s7.lead">Stack 2026, résidence des données 100 % EU, GDPR-by-design. Construit pour durer.</p>
+    </div>
+
+    <div class="flow">
+      <div class="frow">
+        <div class="fnode"><span class="ico">📞</span><div><b data-i18n="s7.n1">Appels</b><span>Net2Phone → Aircall</span></div></div>
+        <div class="fnode"><span class="ico">🛒</span><div><b>Shopify</b><span>Parfumaire B2C</span></div></div>
+      </div>
+      <div class="fconn"></div>
+      <div class="flabel" data-i18n="s7.flow1">événements · webhooks · conversations</div>
+      <div class="fconn"></div>
+      <div class="fnode hl"><span class="ico">🤖</span><div><b>Léa · Retell AI (EU)</b><span data-i18n="s7.n2">Deepgram STT · Claude Haiku 4.5 · ElevenLabs Turbo v3 FR</span></div></div>
+      <div class="fconn"></div>
+      <div class="fnode dark"><span class="ico">⚙️</span><div><b>Hub d'intégration</b><span data-i18n="s7.n3">n8n (Hetzner EU) + Cloudflare Workers EU · lookup, lead, ticket, payment, PDF, notify</span></div></div>
+      <div class="fconn"></div>
+      <div class="frow">
+        <div class="fnode"><span class="ico">🗂️</span><div><b>Zoho</b><span>CRM · Desk · FSM</span></div></div>
+        <div class="fnode"><span class="ico">💳</span><div><b>Stripe Billing</b><span data-i18n="s7.n4">Smart Retries · EU</span></div></div>
+      </div>
+      <div class="frow" style="margin-top:8px">
+        <div class="fnode"><span class="ico">📁</span><div><b>SharePoint</b><span data-i18n="s7.n5">Documents EU</span></div></div>
+        <div class="fnode"><span class="ico">✉️</span><div><b>360dialog</b><span data-i18n="s7.n6">WhatsApp · M365 mail</span></div></div>
+      </div>
+      <div class="fconn"></div>
+      <div class="fnode hl"><span class="ico">📊</span><div><b data-i18n="s7.n7">Dashboard &amp; apps mobiles</b><span data-i18n="s7.n8">Leads · SLA · facturation · tournées · POD PWA</span></div></div>
+    </div>
+
+    <p class="note" data-i18n="s7.compliance">🇪🇺 Tout en EU · DPIA livrée en Phase 1 · 0 donnée carte en clair · Langfuse pour la traçabilité IA</p>
   </section>
 
   </div><!-- /screen -->
 
   <div class="botnav" id="botnav">
-    <button data-sec="overview" class="active"><span class="ic">🏛️</span>Vue</button>
-    <button data-sec="callflow"><span class="ic">📞</span>Appel</button>
-    <button data-sec="dashboard"><span class="ic">📊</span>Dashboard</button>
-    <button data-sec="mobile"><span class="ic">📱</span>Mobile</button>
-    <button data-sec="diagnostic"><span class="ic">🧪</span>Odeurs</button>
-    <button data-sec="notifications"><span class="ic">💬</span>Messages</button>
-    <button data-sec="roadmap"><span class="ic">🗺️</span>Plan</button>
+    <button data-sec="problem" class="active"><span class="ic">💡</span><span data-i18n="nav.problem">Constat</span></button>
+    <button data-sec="lea"><span class="ic">🎙️</span><span data-i18n="nav.lea">Léa</span></button>
+    <button data-sec="team"><span class="ic">📊</span><span data-i18n="nav.team">Équipe</span></button>
+    <button data-sec="ground"><span class="ic">🔧</span><span data-i18n="nav.ground">Terrain</span></button>
+    <button data-sec="customers"><span class="ic">💬</span><span data-i18n="nav.customers">Clients</span></button>
+    <button data-sec="plan"><span class="ic">🗺️</span><span data-i18n="nav.plan">Plan</span></button>
+    <button data-sec="arch"><span class="ic">⚙️</span><span data-i18n="nav.arch">DSI</span></button>
   </div>
 
 </div><!-- /app -->
 
 <script>
+/* ====== I18N ====== */
+const I18N = {
+  fr: {
+    'topbar.sub': '× Parfumaire · Service Client IA',
+    'nav.problem':'Constat','nav.lea':'Léa','nav.team':'Équipe','nav.ground':'Terrain','nav.customers':'Clients','nav.plan':'Plan','nav.arch':'DSI',
+
+    /* Section 1 */
+    's1.kicker':'Le constat',
+    's1.title':'Aujourd\'hui, votre service client perd 316 000 € par an',
+    's1.lead':'En transformant 5 frictions quotidiennes, votre équipe récupère 156 000 € dès la première année. Voici comment.',
+    's1.quote':'J\'ai appelé trois fois, j\'ai répété mon adresse à chaque fois, et ils m\'ont demandé mon numéro de carte au téléphone…',
+    's1.who':'Marie Dupont, syndic Résidence Le Parc — appel du 03/06',
+    's1.before':'Aujourd\'hui','s1.after':'Avec Léa',
+    's1.b1':'12 % d\'appels manqués · ~115 k€/an',
+    's1.b2':'Le client répète son info 2,4 min/appel',
+    's1.b3':'Prélèvement refusé = 9 jours de retard',
+    's1.b4':'Bons d\'intervention papier perdus',
+    's1.b5':'Leads after-hours = jamais rappelés',
+    's1.a1':'95 % d\'appels traités · 24/7',
+    's1.a2':'Fiche client à l\'écran en &lt; 1 seconde',
+    's1.a3':'Lien sécurisé envoyé en 30 minutes',
+    's1.a4':'PDF signé, archivé, daté GPS',
+    's1.a5':'Lead chaud transféré sur le mobile de Dylan',
+    's1.roi.title':'Calculateur d\'économies',
+    's1.roi.sub':'Économies estimées la première année — réglez les curseurs',
+    's1.roi.calls':'Appels entrants / jour','s1.roi.abandon':'% d\'appels manqués',
+    's1.roi.dso':'Retard de paiement moyen','s1.roi.leads':'Leads perdus / an',
+    's1.roi.b1':'Récup. appels manqués','s1.roi.b2':'Friction "répétition"',
+    's1.roi.b3':'Récup. paiements','s1.roi.b4':'Récup. leads','s1.roi.b5':'Admin POD digital',
+    's1.note':'👉 <b>Touchez Léa</b> dans l\'onglet suivant pour l\'entendre parler.',
+
+    /* Section 2 */
+    's2.kicker':'Démo · Agent vocal IA',
+    's2.title':'Léa, votre nouvelle réceptionniste',
+    's2.lead':'Voix française, disponible 24/7. Elle qualifie, transfère, prend un message — et n\'écrit jamais un numéro de carte.',
+    's2.role':'Agent vocal IA · Atmosphère Diffusion',
+    's2.tap':'👆 Touchez Léa pour l\'entendre parler',
+    's2.behind':'⚙️ Pendant ce temps, dans le système',
+    's2.auto':'automatique',
+    's2.behindSub':'Aucune action manuelle. Aucune ressaisie.',
+    's2.empty':'Les événements apparaîtront ici dès le début de l\'appel…',
+    's2.replay':'↻ Rejouer un autre scénario',
+
+    /* Léa scripts */
+    'lea.greeting':'Bonjour, Atmosphère Diffusion. Je suis Léa. Comment puis-je vous aider : commercial, technique, ou facturation ?',
+    'lea.opening':'Atmosphère Diffusion, bonjour ! Je suis Léa. Comment puis-je vous aider : <b>commercial</b>, <b>technique</b>, ou <b>facturation</b> ?',
+    'lea.chooseHint':'Choisissez votre rôle d\'appelant',
+    'lea.optSales':'🏢 « Je gère un immeuble, odeurs de vide-ordures… »',
+    'lea.optSav':'🔧 « Ma machine ne diffuse plus depuis hier. »',
+    'lea.optPay':'💳 « Ma carte a changé, le prélèvement a échoué. »',
+    'lea.salesAsk':'Très bien ! Pour que mon collègue ait tout le contexte : votre nom, l\'adresse, et un email ?',
+    'lea.salesAns':'Marie Dupont, Résidence Le Parc, Paris 15ᵉ — m.dupont@leparc.fr. Deux vide-ordures.',
+    'lea.salesAck':'Parfait Mme Dupont. Je vous mets en relation avec Dylan — il a déjà votre dossier. Un instant…',
+    'lea.salesEnd':'— Dylan décroche avec votre fiche : <b>vous n\'aurez rien à répéter.</b> ✅',
+    'lea.savAsk':'Désolée pour ce désagrément. Le nom de votre site ou l\'email du contrat ?',
+    'lea.savAns':'Tour Horizon, à La Défense — contrat mensuel.',
+    'lea.savAsk2':'Merci ! Je vois votre AD\'C Booster du local poubelles. Décrivez-moi le problème ?',
+    'lea.savAns2':'Voyant rouge, plus aucune diffusion depuis hier soir.',
+    'lea.savAck':'Enregistré sous le ticket <b>T-2041</b>. Un technicien vous rappelle <b>avant 11h45</b> — confirmation WhatsApp immédiate.',
+    'lea.payAsk':'Je vais arranger cela. Pour votre sécurité, <b>je ne prends jamais de carte par téléphone</b> — je vous envoie un lien. SMS, email ou WhatsApp ?',
+    'lea.payAns':'WhatsApp, parfait.',
+    'lea.payAck':'Envoyé ! Dès la mise à jour, le prélèvement repart et vous recevez un reçu. Autre chose ?',
+    'lea.replay':'↻ Rejouer — tester un autre pôle',
+    'lea.endHint':'Appel < 2 min, tout est tracé',
+
+    'log.incoming':'Appel entrant <b>06 12 34 56 78</b> → agent IA',
+    'log.lookupNew':'Recherche Zoho… <b>aucune fiche</b> → nouveau contact',
+    'log.intent':'Intention : <b>commercial</b> · scénario « vide-ordures »',
+    'log.leadCreated':'Lead <b>L-1042</b> créé · reco <b>AD\'C Booster</b>',
+    'log.warmTransfer':'Transfert chaud → <b>mobile de Dylan</b>',
+    'log.contextSent':'Fiche contexte envoyée à Dylan',
+    'log.lookupKnown':'Lookup Zoho : <b>Tour Horizon</b> · AD\'C Booster · dernière visite 28/05',
+    'log.ticket':'Ticket <b>#T-2041</b> · <b>critique</b> · rappel sous <b>2h</b>',
+    'log.waConfirm':'Confirmation envoyée : #T-2041 · « rappel avant 11h45 »',
+    'log.payLookup':'Lookup Authorize.Net : prélèvement <b>refusé (carte expirée)</b> · 189 €',
+    'log.payLink':'Lien sécurisé généré (page hébergée, 24h)',
+    'log.payWA':'Lien envoyé : <b>pay.atmosphere.fr/x8Kq2</b>',
+    'log.payDossier':'Dossier <b>#F-311</b> · relance auto à J+3',
+
+    'ctx.salesT':'Fiche transmise à Dylan',
+    'ctx.contact':'Contact','ctx.site':'Site','ctx.need':'Besoin','ctx.aiReco':'Reco IA','ctx.lead':'Lead',
+    'ctx.savT':'Ce que voit l\'équipe SAV',
+    'ctx.ticket':'Ticket','ctx.client':'Client','ctx.problem':'Problème','ctx.callbackBy':'Rappel avant',
+    'ctx.payT':'Ce que voit la facturation',
+    'ctx.dossier':'Dossier','ctx.amount':'Montant','ctx.action':'Action','ctx.compliance':'Conformité',
+    'ctx.compl':'0 donnée carte ✓',
+    'ctx.dpaid':'Lien sécurisé envoyé',
+    'ctx.dmonthly':'189 € · mensuel',
+    'ctx.dexp':'#F-311 · carte expirée',
+
+    'tts.unavail':'⚠️ Votre navigateur ne supporte pas la synthèse vocale.',
+    'tts.noFr':'⚠️ Aucune voix française installée — démo silencieuse (lecture visuelle uniquement).',
+
+    /* Section 3 */
+    's3.kicker':'Votre équipe',
+    's3.title':'Un seul cockpit pour les 3 pôles',
+    's3.lead':'Commercial · SAV · Paiements. Chaque appel devient une fiche suivie avec son compte à rebours.',
+    's3.live':'EN DIRECT · AUJOURD\'HUI',
+    's3.lcCalls':'appels traités','s3.lcLeads':'leads qualifiés','s3.lcCards':'numéros de carte au tél.','s3.lcTime':'de temps économisé',
+    's3.tab1':'📈 Leads','s3.tab2':'🔧 SAV','s3.tab3':'💳 Paiements',
+    's3.transf':'Transféré','s3.rec1Body':'2 vide-ordures · reco AD\'C Booster',
+    's3.src':'Source','s3.call':'Appel','s3.owner':'Responsable','s3.next':'Prochaine étape',
+    's3.rec1Next':'Devis avant vendredi','s3.rec2P':'Rappel <1h','s3.rec2Body':'Eau stagnante terrains · neutralisation',
+    's3.diag':'Diagnostic web','s3.new':'Nouveau','s3.rec3Body':'Signature olfactive lobby · AD\'scent ×3',
+    's3.foot1':'Intake unique : Léa transmet le contexte à Dylan',
+    's3.savLoc':'local poubelles','s3.crit':'Critique','s3.sav1':'Machine arrêtée, voyant rouge',
+    's3.callback':'Rappel avant','s3.status':'Statut','s3.recalling':'Rappel en cours','s3.high':'Haute',
+    's3.sav2':'Recharge épuisée avant la date','s3.floor':'étage 2','s3.normal':'Normale',
+    's3.sav3':'Intensité de parfum trop forte','s3.held':'✓ tenu','s3.resolved':'Résolu · bon signé',
+    's3.foot2a':'Le standard crée le ticket, l\'équipe rappelle','s3.foot2b':'avant l\'échéance','s3.foot2c':'escalade auto',
+    's3.monthly':'Contrat mensuel','s3.waiting':'Attente','s3.pay1':'Carte expirée — prélèvement refusé',
+    's3.action':'Action','s3.secLink':'Lien sécurisé','s3.annual':'Contrat annuel','s3.promise':'Promesse',
+    's3.pay2':'Chèque posté — promesse de règlement','s3.autoReminder':'Relance auto',
+    's3.mo':'mois','s3.settled':'Régularisé','s3.pay3':'Mise à jour carte abonnement recharges','s3.paid':'payé',
+    's3.compliance':'Conformité :','s3.foot3':'aucun numéro de carte par téléphone — liens sécurisés uniquement',
+
+    /* Section 4 */
+    's4.kicker':'Sur le terrain','s4.title':'Vos techniciens, sans papier',
+    's4.lead':'Tournée du jour, signature digitale du client, archivage automatique. Essayez la signature ci-dessous.',
+    's4.tabSales':'📈 Dylan','s4.tabTech':'🔧 Technicien','s4.tabPod':'📝 Bon signé',
+    's4.salesHead':'📈 Espace Commercial<small>Connecté : Dylan</small>',
+    's4.pushApp':'Atmosphère · Lead chaud','s4.now':'à l\'instant',
+    's4.pushTitle':'📞 Appel transféré par Léa',
+    's4.pushBody':'Marie Dupont — Résidence Le Parc, Paris 15ᵉ. Service mensuel pour 2 vide-ordures (odeurs). Reco : AD\'C Booster.',
+    's4.leadCard':'Fiche lead — L-1042','s4.contact':'Contact','s4.aiReco':'Reco IA','s4.mensuel':'mensuel',
+    's4.notes':'Notes de Léa','s4.notesV':'Décideuse · budget OK',
+    's4.quote':'✓ Devis','s4.callback':'📅 Rappel','s4.note':'🎙 Note',
+    's4.noteSales':'a tout le contexte avant de décrocher.',
+    's4.techHead':'🔧 Ma tournée','s4.techConn':'Connecté : Karl',
+    's4.r1':'panne voyant','s4.done':'✓ Fait','s4.r2':'recharge Thé Noir','s4.inprog':'En cours',
+    's4.r3':'Visite mensuelle','s4.upcoming':'À venir','s4.siteAccess':'Site en cours — accès',
+    's4.code':'Accès','s4.history':'Historique','s4.histV':'Recharge anticipée (chaleur)',
+    's4.start':'▶ Démarrer','s4.route':'🧭 Itinéraire','s4.tech':'Technicien','s4.fsm':'tournée Zoho FSM, plus de papier.',
+    's4.podHead':'📝 Bon d\'intervention',
+    's4.c1':'Recharge « Thé Noir » 500 ml installée',
+    's4.c2':'Buse micronébulisation nettoyée',
+    's4.c3':'Programmation vérifiée (7j/7)',
+    's4.c4':'Photo du local jointe',
+    's4.sigHint':'✍️ Signature du client — dessinez ici au doigt',
+    's4.validate':'Valider l\'intervention','s4.clear':'Effacer',
+    's4.pdfSub':'Bon d\'intervention · Technologie brevetée',
+    's4.pdfTitle':'Procès-verbal de service',
+    's4.pdfRow1':'N° intervention','s4.pdfRow2':'Date','s4.pdfRow3':'Site','s4.pdfRow4':'Technicien','s4.pdfRow5':'Machine',
+    's4.pdfC1':'Recharge « Thé Noir » 500 ml installée','s4.pdfC2':'Buse micronébulisation nettoyée','s4.pdfC3':'Programmation vérifiée 7j/7 · 8h–20h',
+    's4.pdfSig':'Signature client','s4.pdfTime':'Horodatage',
+    's4.archTitle':'✓ Archivage automatique terminé',
+    's4.arch1':'📁 SharePoint › Le Parc / Bons / 2026 / 06',
+    's4.arch2':'📧 Copie envoyée par email + WhatsApp',
+    's4.arch3':'🎫 Ticket #T-2042 clôturé dans Zoho',
+    's4.arch4':'📅 Prochaine visite planifiée le 11/07',
+    's4.redo':'↻ Refaire','s4.pod':'Preuve numérique','s4.podSub':'signature, horodatage, archivage auto.',
+
+    /* Section 5 */
+    's5.kicker':'Vos clients','s5.title':'Informés, conseillés, jamais relancés en panique',
+    's5.lead':'WhatsApp et email pour les notifications. Un assistant IA sur le site pour qualifier les leads "odeurs".',
+    's5.tabNotif':'💬 Notifications','s5.tabDiag':'🧪 Diagnostic odeurs',
+    's5.day1':'Mardi 10 juin','s5.day2':'Jeudi 12 juin','s5.day3':'Vendredi 13 juin',
+    's5.m1':'Bonjour Mme Dupont 👋 Votre visite est confirmée pour le <b>vendredi 13 juin entre 10h et 12h</b>.<span class="when">09:00 ✓✓</span>',
+    's5.m2':'Rappel : <b>Karl</b> passera demain entre 10h et 12h pour la recharge « Thé Noir ». 🌿<span class="when">17:30 ✓✓</span>',
+    's5.m3':'🚗 Karl est en route — arrivée estimée <b>10h15</b>.<span class="when">09:48 ✓✓</span>',
+    's5.m4':'✅ Intervention terminée à 10h47. Bon signé : <b>📄 Bon-T2042.pdf</b>. Prochaine visite : <b>11 juillet</b>.<span class="when">10:49 ✓✓</span>',
+    's5.m5':'💳 Le règlement de juin n\'a pas pu être prélevé (carte expirée). Mettez à jour en 1 min : <b>pay.atmosphere.fr/x8Kq2</b><span class="when">11:02 ✓✓</span>',
+    's5.emailObj':'Objet :','s5.emailSub':'Votre intervention du 13 juin — bon signé',
+    's5.emailHi':'Bonjour Madame Dupont,',
+    's5.emailBody':'Notre technicien Karl est intervenu ce jour à la <b>Résidence Le Parc (hall A)</b>. Résumé ci-dessous, bon signé en pièce jointe.',
+    's5.eb1':'Intervention','s5.eb2':'Parfum','s5.eb3':'Fin','s5.eb4':'Prochaine visite',
+    's5.recharge':'recharge','s5.signedBy':'signé Mme Dupont','s5.nextDate':'vendredi 11 juillet',
+    's5.diagBot':'Assistant Atmosphère','s5.diagSub':'Diagnostic en quelques secondes',
+    's5.classify':'Classification automatique','s5.classifySub':'L\'IA range chaque demande dans un scénario maîtrisé :',
+    's5.scn1':'Vide-ordures / local poubelles','s5.scn2':'Eau stagnante / terrains','s5.scn3':'Canalisations / bacs à graisse','s5.scn4':'Ambiance & signature olfactive',
+    's5.leadCreated':'✅ Lead L-1043 créé — web · diagnostic',
+    's5.scenario':'Scénario','s5.recoProd':'Reco produit','s5.assignedTo':'Affecté à','s5.callback1h':'rappel <1h',
+
+    /* Diagnostic chat scripts */
+    'd.intro1':'Bonjour 👋 Décrivez-moi votre problème d\'odeur, je vous propose la bonne solution en 3 questions.',
+    'd.intro2':'De quel type de lieu s\'agit-il ?',
+    'd.q1.b1':'🏢 Immeuble','d.q1.b2':'🏨 Hôtel / commerce','d.q1.b3':'🏋️ Salle de sport','d.q1.b4':'🏠 Domicile',
+    'd.q2':'D\'où vient principalement la gêne ?',
+    'd.q2.chute':'🗑️ Vide-ordures','d.q2.eau':'💧 Eau stagnante','d.q2.drain':'🚿 Canalisations','d.q2.amb':'🌸 Créer une ambiance',
+    'd.home':'Pour la maison, notre marque <b>Parfumaire</b> est idéale : CozyAir, parfums d\'hôtellerie de luxe (Thé Noir, Bois Tibet…), recharges automatiques.',
+    'd.q3':'Quelle surface concernée ?',
+    'd.q3.s1':'< 50 m²','d.q3.s2':'50–150 m²','d.q3.s3':'> 150 m²',
+    'd.recoIntro':'Merci ! Voici ma recommandation 👇',
+    'd.recoTitle':'Scénario','d.recoBenefits':'Neutralisation active (technologie brevetée)|Service mensuel : recharge + entretien|Parfum au choix (8 collections)',
+    'd.recoFrom':'À partir de','d.recoMonth':'/mois — installation incluse',
+    'd.askCallback':'Souhaitez-vous qu\'un conseiller vous rappelle avec un devis ?',
+    'd.askYes':'✅ Oui — rappel sous 1h','d.askEmail':'📧 Étude par email',
+    'd.askInfo':'Parfait. Votre nom, téléphone et email ? <i>(simulé en 1 clic)</i>',
+    'd.fakeUser':'Karim Benali · 06 98 76 54 32',
+    'd.thanks':'Merci Karim ! ✅ <b>Dylan vous rappelle sous 1h</b> pour le scénario « {scn} ». Confirmation WhatsApp envoyée.',
+    'd.replay':'↻ Rejouer le diagnostic',
+    'd.scn.chute':'Vide-ordures','d.scn.eau':'Eau stagnante','d.scn.drain':'Canalisations',
+    'd.scn.amb':'Signature olfactive','d.scn.home':'Domicile',
+    'd.botName':'Assistant',
+
+    /* Section 6 */
+    's6.kicker':'Comment on y arrive','s6.title':'4 phases, premiers résultats à 6 semaines',
+    's6.lead':'Chaque phase livre de la valeur seule. Décision Go/No-Go entre chaque, basée sur les KPIs.',
+    's6.p1w':'Semaines 1–2 · Discovery','s6.p1t':'Cadrage & baseline',
+    's6.p1g':'Ateliers, audit données Zoho, test SIP Net2Phone, DPIA, KPIs baseline.',
+    's6.p1l1':'Solution Design v2 signé','s6.p1l2':'Conformité GDPR & DPIA','s6.p1l3':'Plan de formation par rôle',
+    's6.fixed':'Forfait fixe',
+    's6.p2w':'Semaines 3–10 · MVP','s6.p2t':'Léa en débordement & dunning auto',
+    's6.p2g':'Prouve le ROI en 8 semaines. Léa en after-hours, hygiène Zoho, lien sécurisé sur prélèvement refusé.',
+    's6.p2l1':'Caller-ID Net2Phone → fiche Zoho',
+    's6.p2l2':'Léa après-heures (voix FR ElevenLabs)',
+    's6.p2l3':'Webhook Authorize.Net + lien sécurisé',
+    's6.p2l4':'3 files SLA Zoho Desk',
+    's6.p3w':'Semaines 11–20 · Industrialisation','s6.p3t':'Léa en façade · POD digital · FSM',
+    's6.p3g':'Cutover voix progressif, tournées techniciens, signature client.',
+    's6.p3l1':'Voice Léa en primaire (shadow → 100%)',
+    's6.p3l2':'POD PWA + archivage SharePoint',
+    's6.p3l3':'Praxedo ou Zoho FSM (selon test FR)',
+    's6.p3l4':'10 templates WhatsApp + email',
+    's6.p3l5':'Migration Stripe Billing 50%',
+    's6.p4w':'Semaines 21–26 · Croissance','s6.p4t':'Funnel "diagnostic odeurs" & cockpit',
+    's6.p4g':'Nouveau tunnel de leads B2B + résumé IA chaque appel.',
+    's6.p4l1':'Assistant odeurs (4 scénarios)','s6.p4l2':'Pages d\'atterrissage par scénario',
+    's6.p4l3':'Dashboard cockpit multi-pôles','s6.p4l4':'Résumé IA de chaque appel',
+    's6.includedPh3':'Inclus dans la Phase 3 / Build Full',
+    's6.investK':'Engagement année 1','s6.investT':'Investissement total',
+    's6.investS':'Tout compris : Discovery + Build + Run · Pass-through usage au coût + 10%',
+    's6.run':'Run / Managed AI (12 mois)','s6.total':'Total Année 1',
+    's6.payback':'Payback < 9 mois','s6.roi':'ROI ~2× année 1, ~3,5× année 2',
+
+    /* Section 7 */
+    's7.kicker':'Pour votre DSI','s7.title':'Sous le capot',
+    's7.lead':'Stack 2026, résidence des données 100 % EU, GDPR-by-design. Construit pour durer.',
+    's7.n1':'Appels','s7.n2':'Deepgram STT · Claude Haiku 4.5 · ElevenLabs Turbo v3 FR',
+    's7.n3':'n8n (Hetzner EU) + Cloudflare Workers EU · lookup, lead, ticket, payment, PDF, notify',
+    's7.n4':'Smart Retries · EU','s7.n5':'Documents EU','s7.n6':'WhatsApp · M365 mail',
+    's7.n7':'Dashboard & apps mobiles','s7.n8':'Leads · SLA · facturation · tournées · POD PWA',
+    's7.flow1':'événements · webhooks · conversations',
+    's7.compliance':'🇪🇺 Tout en EU · DPIA livrée en Phase 1 · 0 donnée carte en clair · Langfuse pour la traçabilité IA',
+  },
+
+  en: {
+    'topbar.sub':'× Parfumaire · AI Customer Service',
+    'nav.problem':'Problem','nav.lea':'Léa','nav.team':'Team','nav.ground':'Field','nav.customers':'Customers','nav.plan':'Plan','nav.arch':'CTO',
+
+    /* Section 1 */
+    's1.kicker':'The pain today',
+    's1.title':'Today, your customer service is losing €316,000 a year',
+    's1.lead':'By fixing 5 daily frictions, your team recovers €156,000 in year one. Here\'s how.',
+    's1.quote':'I called three times, repeated my address each time, and they asked for my card number over the phone…',
+    's1.who':'Marie Dupont, building manager · call on 06/03',
+    's1.before':'Today','s1.after':'With Léa',
+    's1.b1':'12% missed calls · ~€115k/yr',
+    's1.b2':'Customer repeats info 2.4 min/call',
+    's1.b3':'Failed payment = 9 days late',
+    's1.b4':'Paper work orders, lost',
+    's1.b5':'After-hours leads = never called back',
+    's1.a1':'95% calls handled · 24/7',
+    's1.a2':'Customer card on screen in &lt; 1 second',
+    's1.a3':'Secure link sent within 30 minutes',
+    's1.a4':'Signed PDF, archived, GPS-stamped',
+    's1.a5':'Hot lead forwarded to Dylan\'s mobile',
+    's1.roi.title':'Savings calculator',
+    's1.roi.sub':'Estimated savings year one — drag the sliders',
+    's1.roi.calls':'Inbound calls / day','s1.roi.abandon':'% calls missed',
+    's1.roi.dso':'Avg payment delay','s1.roi.leads':'Lost leads / year',
+    's1.roi.b1':'Recovered missed calls','s1.roi.b2':'"Repeat info" friction',
+    's1.roi.b3':'Recovered payments','s1.roi.b4':'Recovered leads','s1.roi.b5':'Digital POD admin',
+    's1.note':'👉 <b>Tap Léa</b> in the next tab to hear her speak.',
+
+    /* Section 2 */
+    's2.kicker':'Demo · AI voice agent',
+    's2.title':'Léa, your new receptionist',
+    's2.lead':'French-speaking, available 24/7. She qualifies, transfers, takes messages — and never writes down a card number.',
+    's2.role':'AI voice agent · Atmosphère Diffusion',
+    's2.tap':'👆 Tap Léa to hear her speak',
+    's2.behind':'⚙️ Meanwhile, in the system',
+    's2.auto':'automatic',
+    's2.behindSub':'No manual action. No re-typing.',
+    's2.empty':'Events will appear here once the call starts…',
+    's2.replay':'↻ Replay another scenario',
+
+    /* Léa scripts — same French audio, but UI text is EN */
+    'lea.greeting':'Bonjour, Atmosphère Diffusion. Je suis Léa. Comment puis-je vous aider : commercial, technique, ou facturation ?',
+    'lea.opening':'Atmosphère Diffusion, hello! I\'m Léa. How can I help: <b>sales</b>, <b>support</b>, or <b>billing</b>?',
+    'lea.chooseHint':'Pick a caller scenario',
+    'lea.optSales':'🏢 "I manage a building, trash chute odors…"',
+    'lea.optSav':'🔧 "My machine has stopped working since yesterday."',
+    'lea.optPay':'💳 "My card changed, the payment failed."',
+    'lea.salesAsk':'Great! So my colleague has full context: your name, the address, and an email?',
+    'lea.salesAns':'Marie Dupont, Résidence Le Parc, Paris 15 — m.dupont@leparc.fr. Two trash chutes.',
+    'lea.salesAck':'Perfect Ms. Dupont. I\'m connecting you with Dylan — he already has your file. One moment…',
+    'lea.salesEnd':'— Dylan picks up with your full file: <b>you won\'t have to repeat a thing.</b> ✅',
+    'lea.savAsk':'Sorry for the inconvenience. What\'s your site name or contract email?',
+    'lea.savAns':'Tour Horizon, La Défense — monthly contract.',
+    'lea.savAsk2':'Got it! I can see your AD\'C Booster in the trash room. What\'s the issue?',
+    'lea.savAns2':'Red light, no diffusion since yesterday evening.',
+    'lea.savAck':'Logged as ticket <b>T-2041</b>. A technician will call you back <b>before 11:45 AM</b> — WhatsApp confirmation now.',
+    'lea.payAsk':'I\'ll fix this right away. For your security, <b>I never take card numbers over the phone</b> — I\'m sending you a link. SMS, email, or WhatsApp?',
+    'lea.payAns':'WhatsApp, perfect.',
+    'lea.payAck':'Sent! Once the card is updated, the charge will retry and you\'ll get a receipt. Anything else?',
+    'lea.replay':'↻ Replay — test another channel',
+    'lea.endHint':'Call < 2 min, everything tracked',
+
+    'log.incoming':'Incoming call <b>+33 6 12 34 56 78</b> → AI agent',
+    'log.lookupNew':'Searching Zoho… <b>no record</b> → new contact',
+    'log.intent':'Intent: <b>sales</b> · "trash chute" scenario',
+    'log.leadCreated':'Lead <b>L-1042</b> created · reco <b>AD\'C Booster</b>',
+    'log.warmTransfer':'Warm transfer → <b>Dylan\'s mobile</b>',
+    'log.contextSent':'Context card sent to Dylan',
+    'log.lookupKnown':'Zoho lookup: <b>Tour Horizon</b> · AD\'C Booster · last visit May 28',
+    'log.ticket':'Ticket <b>#T-2041</b> · <b>critical</b> · callback within <b>2h</b>',
+    'log.waConfirm':'Confirmation sent: #T-2041 · "callback before 11:45 AM"',
+    'log.payLookup':'Authorize.Net lookup: charge <b>declined (expired card)</b> · €189',
+    'log.payLink':'Secure link generated (hosted page, 24h)',
+    'log.payWA':'Link sent: <b>pay.atmosphere.fr/x8Kq2</b>',
+    'log.payDossier':'Case <b>#F-311</b> · auto-reminder D+3',
+
+    'ctx.salesT':'Card sent to Dylan',
+    'ctx.contact':'Contact','ctx.site':'Site','ctx.need':'Need','ctx.aiReco':'AI reco','ctx.lead':'Lead',
+    'ctx.savT':'What the support team sees',
+    'ctx.ticket':'Ticket','ctx.client':'Customer','ctx.problem':'Problem','ctx.callbackBy':'Callback by',
+    'ctx.payT':'What billing sees',
+    'ctx.dossier':'Case','ctx.amount':'Amount','ctx.action':'Action','ctx.compliance':'Compliance',
+    'ctx.compl':'0 card data ✓',
+    'ctx.dpaid':'Secure link sent',
+    'ctx.dmonthly':'€189 · monthly',
+    'ctx.dexp':'#F-311 · expired card',
+
+    'tts.unavail':'⚠️ Your browser doesn\'t support speech synthesis.',
+    'tts.noFr':'⚠️ No French voice installed — silent demo (visual only).',
+
+    /* Section 3 */
+    's3.kicker':'Your team',
+    's3.title':'One cockpit for all three desks',
+    's3.lead':'Sales · Support · Billing. Every call becomes a tracked card with a live SLA countdown.',
+    's3.live':'LIVE · TODAY',
+    's3.lcCalls':'calls handled','s3.lcLeads':'qualified leads','s3.lcCards':'card numbers by phone','s3.lcTime':'time saved',
+    's3.tab1':'📈 Leads','s3.tab2':'🔧 Support','s3.tab3':'💳 Billing',
+    's3.transf':'Transferred','s3.rec1Body':'2 trash chutes · reco AD\'C Booster',
+    's3.src':'Source','s3.call':'Call','s3.owner':'Owner','s3.next':'Next step',
+    's3.rec1Next':'Quote by Friday','s3.rec2P':'Callback <1h','s3.rec2Body':'Stagnant water · neutralization',
+    's3.diag':'Web diagnostic','s3.new':'New','s3.rec3Body':'Lobby signature scent · AD\'scent ×3',
+    's3.foot1':'Single intake: Léa passes context to Dylan',
+    's3.savLoc':'trash room','s3.crit':'Critical','s3.sav1':'Machine down, red light',
+    's3.callback':'Callback by','s3.status':'Status','s3.recalling':'Callback in progress','s3.high':'High',
+    's3.sav2':'Refill empty before due date','s3.floor':'floor 2','s3.normal':'Normal',
+    's3.sav3':'Scent too intense','s3.held':'✓ met','s3.resolved':'Resolved · POD signed',
+    's3.foot2a':'Frontdesk creates the ticket, team calls back','s3.foot2b':'before deadline','s3.foot2c':'auto-escalation',
+    's3.monthly':'Monthly contract','s3.waiting':'Pending','s3.pay1':'Expired card — charge declined',
+    's3.action':'Action','s3.secLink':'Secure link','s3.annual':'Annual contract','s3.promise':'Promise',
+    's3.pay2':'Check mailed — promise to pay','s3.autoReminder':'Auto-reminder',
+    's3.mo':'mo','s3.settled':'Settled','s3.pay3':'Subscription card update','s3.paid':'paid',
+    's3.compliance':'Compliance:','s3.foot3':'no card number by phone — secure links only',
+
+    /* Section 4 */
+    's4.kicker':'On the field','s4.title':'Your technicians, paperless',
+    's4.lead':'Today\'s route, digital customer signature, automatic archiving. Try the signature below.',
+    's4.tabSales':'📈 Dylan','s4.tabTech':'🔧 Technician','s4.tabPod':'📝 Signed POD',
+    's4.salesHead':'📈 Sales workspace<small>Signed in: Dylan</small>',
+    's4.pushApp':'Atmosphère · Hot lead','s4.now':'just now',
+    's4.pushTitle':'📞 Call transferred by Léa',
+    's4.pushBody':'Marie Dupont — Résidence Le Parc, Paris 15. Monthly service for 2 trash chutes (odors). Reco: AD\'C Booster.',
+    's4.leadCard':'Lead card — L-1042','s4.contact':'Contact','s4.aiReco':'AI reco','s4.mensuel':'monthly',
+    's4.notes':'Léa\'s notes','s4.notesV':'Decision-maker · budget OK',
+    's4.quote':'✓ Quote','s4.callback':'📅 Callback','s4.note':'🎙 Note',
+    's4.noteSales':'has full context before picking up.',
+    's4.techHead':'🔧 My route','s4.techConn':'Signed in: Karl',
+    's4.r1':'red-light failure','s4.done':'✓ Done','s4.r2':'Thé Noir refill','s4.inprog':'In progress',
+    's4.r3':'Monthly visit','s4.upcoming':'Upcoming','s4.siteAccess':'Current site — access',
+    's4.code':'Access','s4.history':'History','s4.histV':'Early refill (heatwave)',
+    's4.start':'▶ Start','s4.route':'🧭 Directions','s4.tech':'Technician','s4.fsm':'Zoho FSM route, no more paper.',
+    's4.podHead':'📝 Service report',
+    's4.c1':'"Thé Noir" 500ml refill installed',
+    's4.c2':'Micro-nebulization nozzle cleaned',
+    's4.c3':'Schedule verified (7d/7)',
+    's4.c4':'Site photo attached',
+    's4.sigHint':'✍️ Customer signature — draw here with your finger',
+    's4.validate':'Validate the service','s4.clear':'Clear',
+    's4.pdfSub':'Service report · Patented technology',
+    's4.pdfTitle':'Service certificate',
+    's4.pdfRow1':'Service #','s4.pdfRow2':'Date','s4.pdfRow3':'Site','s4.pdfRow4':'Technician','s4.pdfRow5':'Machine',
+    's4.pdfC1':'"Thé Noir" 500ml refill installed','s4.pdfC2':'Micro-nebulization nozzle cleaned','s4.pdfC3':'Schedule verified 7d/7 · 8 AM–8 PM',
+    's4.pdfSig':'Customer signature','s4.pdfTime':'Timestamp',
+    's4.archTitle':'✓ Automatic archiving complete',
+    's4.arch1':'📁 SharePoint › Le Parc / PODs / 2026 / 06',
+    's4.arch2':'📧 Copy sent by email + WhatsApp',
+    's4.arch3':'🎫 Ticket #T-2042 closed in Zoho',
+    's4.arch4':'📅 Next visit scheduled for July 11',
+    's4.redo':'↻ Redo','s4.pod':'Digital proof','s4.podSub':'signature, timestamp, auto-archive.',
+
+    /* Section 5 */
+    's5.kicker':'Your customers','s5.title':'Informed, advised, never chased in panic',
+    's5.lead':'WhatsApp and email for notifications. An AI assistant on your site to qualify "odor" leads.',
+    's5.tabNotif':'💬 Notifications','s5.tabDiag':'🧪 Odor diagnostic',
+    's5.day1':'Tuesday, June 10','s5.day2':'Thursday, June 12','s5.day3':'Friday, June 13',
+    's5.m1':'Hi Ms. Dupont 👋 Your visit is confirmed for <b>Friday June 13, 10 AM–noon</b>.<span class="when">09:00 ✓✓</span>',
+    's5.m2':'Reminder: <b>Karl</b> will visit tomorrow 10 AM–noon for your "Thé Noir" refill. 🌿<span class="when">17:30 ✓✓</span>',
+    's5.m3':'🚗 Karl is on the way — ETA <b>10:15 AM</b>.<span class="when">09:48 ✓✓</span>',
+    's5.m4':'✅ Service completed at 10:47 AM. Signed POD: <b>📄 POD-T2042.pdf</b>. Next visit: <b>July 11</b>.<span class="when">10:49 ✓✓</span>',
+    's5.m5':'💳 June payment couldn\'t be charged (expired card). Update in 1 minute: <b>pay.atmosphere.fr/x8Kq2</b><span class="when">11:02 ✓✓</span>',
+    's5.emailObj':'Subject:','s5.emailSub':'Your June 13 service — signed POD',
+    's5.emailHi':'Hello Ms. Dupont,',
+    's5.emailBody':'Our technician Karl serviced your <b>Résidence Le Parc (hall A)</b> site today. Summary below, signed POD attached.',
+    's5.eb1':'Service','s5.eb2':'Scent','s5.eb3':'End','s5.eb4':'Next visit',
+    's5.recharge':'refill','s5.signedBy':'signed by Ms. Dupont','s5.nextDate':'Friday July 11',
+    's5.diagBot':'Atmosphère Assistant','s5.diagSub':'Diagnostic in seconds',
+    's5.classify':'Automatic classification','s5.classifySub':'The AI maps every request to a controlled scenario:',
+    's5.scn1':'Trash chutes / waste rooms','s5.scn2':'Stagnant water / outdoor','s5.scn3':'Drains / grease traps','s5.scn4':'Ambient & signature scent',
+    's5.leadCreated':'✅ Lead L-1043 created — web · diagnostic',
+    's5.scenario':'Scenario','s5.recoProd':'Recommended product','s5.assignedTo':'Assigned to','s5.callback1h':'callback <1h',
+
+    /* Diagnostic */
+    'd.intro1':'Hello 👋 Tell me about your odor problem — I\'ll recommend the right solution in 3 questions.',
+    'd.intro2':'What type of place is this?',
+    'd.q1.b1':'🏢 Building','d.q1.b2':'🏨 Hotel / shop','d.q1.b3':'🏋️ Gym','d.q1.b4':'🏠 Home',
+    'd.q2':'Where does the smell mostly come from?',
+    'd.q2.chute':'🗑️ Trash chutes','d.q2.eau':'💧 Stagnant water','d.q2.drain':'🚿 Drains','d.q2.amb':'🌸 Create a signature scent',
+    'd.home':'For your home, our <b>Parfumaire</b> brand is the right fit: CozyAir diffusers, luxury hotel-grade scents (Thé Noir, Bois Tibet…), auto-refills.',
+    'd.q3':'What surface are we covering?',
+    'd.q3.s1':'< 50 m²','d.q3.s2':'50–150 m²','d.q3.s3':'> 150 m²',
+    'd.recoIntro':'Thanks! Here\'s my recommendation 👇',
+    'd.recoTitle':'Scenario','d.recoBenefits':'Active odor neutralization (patented tech)|Monthly service: refill + maintenance|Scent of your choice (8 collections)',
+    'd.recoFrom':'From','d.recoMonth':'/mo — installation included',
+    'd.askCallback':'Would you like an advisor to call you back with a quote?',
+    'd.askYes':'✅ Yes — callback within 1h','d.askEmail':'📧 Send by email',
+    'd.askInfo':'Perfect. Your name, phone, and email? <i>(simulated in 1 tap)</i>',
+    'd.fakeUser':'Karim Benali · +33 6 98 76 54 32',
+    'd.thanks':'Thanks Karim! ✅ <b>Dylan will call you within 1 hour</b> for the "{scn}" scenario. WhatsApp confirmation sent.',
+    'd.replay':'↻ Replay the diagnostic',
+    'd.scn.chute':'Trash chutes','d.scn.eau':'Stagnant water','d.scn.drain':'Drains',
+    'd.scn.amb':'Signature scent','d.scn.home':'Home',
+    'd.botName':'Assistant',
+
+    /* Section 6 */
+    's6.kicker':'How we get there','s6.title':'4 phases, first results in 6 weeks',
+    's6.lead':'Each phase ships value on its own. Go/no-go decision between each, based on KPIs.',
+    's6.p1w':'Weeks 1–2 · Discovery','s6.p1t':'Framing & baseline',
+    's6.p1g':'Workshops, Zoho data audit, Net2Phone SIP test, DPIA, KPI baseline.',
+    's6.p1l1':'Signed Solution Design v2','s6.p1l2':'GDPR compliance & DPIA','s6.p1l3':'Training plan per role',
+    's6.fixed':'Fixed fee',
+    's6.p2w':'Weeks 3–10 · MVP','s6.p2t':'Léa as overflow & auto-dunning',
+    's6.p2g':'Proves ROI in 8 weeks. After-hours Léa, Zoho hygiene, secure link on failed payments.',
+    's6.p2l1':'Net2Phone caller-ID → Zoho card',
+    's6.p2l2':'After-hours Léa (FR ElevenLabs voice)',
+    's6.p2l3':'Authorize.Net webhook + secure link',
+    's6.p2l4':'3 SLA queues in Zoho Desk',
+    's6.p3w':'Weeks 11–20 · Industrialization','s6.p3t':'Léa primary · Digital POD · FSM',
+    's6.p3g':'Progressive voice cutover, technician routes, customer signature.',
+    's6.p3l1':'Voice Léa primary (shadow → 100%)',
+    's6.p3l2':'POD PWA + SharePoint archive',
+    's6.p3l3':'Praxedo or Zoho FSM (per FR test)',
+    's6.p3l4':'10 WhatsApp templates + email',
+    's6.p3l5':'Stripe Billing migration 50%',
+    's6.p4w':'Weeks 21–26 · Growth','s6.p4t':'"Odor diagnostic" funnel & cockpit',
+    's6.p4g':'New B2B lead funnel + AI summary on every call.',
+    's6.p4l1':'Odor assistant (4 scenarios)','s6.p4l2':'Landing page per scenario',
+    's6.p4l3':'Cross-desk cockpit dashboard','s6.p4l4':'AI summary of every call',
+    's6.includedPh3':'Included in Phase 3 / Build Full',
+    's6.investK':'Year 1 commitment','s6.investT':'Total investment',
+    's6.investS':'All-in: Discovery + Build + Run · Pass-through usage at cost + 10%',
+    's6.run':'Run / Managed AI (12 months)','s6.total':'Total Year 1',
+    's6.payback':'Payback < 9 months','s6.roi':'ROI ~2× year 1, ~3.5× year 2',
+
+    /* Section 7 */
+    's7.kicker':'For your CTO','s7.title':'Under the hood',
+    's7.lead':'2026 stack, 100% EU data residency, GDPR-by-design. Built to last.',
+    's7.n1':'Calls','s7.n2':'Deepgram STT · Claude Haiku 4.5 · ElevenLabs Turbo v3 FR',
+    's7.n3':'n8n (Hetzner EU) + Cloudflare Workers EU · lookup, lead, ticket, payment, PDF, notify',
+    's7.n4':'Smart Retries · EU','s7.n5':'EU documents','s7.n6':'WhatsApp · M365 mail',
+    's7.n7':'Dashboard & mobile apps','s7.n8':'Leads · SLA · billing · routes · POD PWA',
+    's7.flow1':'events · webhooks · conversations',
+    's7.compliance':'🇪🇺 All EU · DPIA delivered in Phase 1 · 0 card data in clear · Langfuse for AI traceability',
+  }
+};
+
+let LANG = localStorage.getItem('lea_lang') || 'fr';
+
+function t(key){ return (I18N[LANG] && I18N[LANG][key]) || (I18N.fr[key]) || key; }
+function nfmt(n){
+  if(LANG==='fr') return n.toLocaleString('fr-FR').replace(/,/g,' ');
+  return n.toLocaleString('en-US');
+}
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n; el.innerHTML = t(k);
+  });
+  document.documentElement.lang = LANG;
+  document.getElementById('lang-fr').classList.toggle('active', LANG==='fr');
+  document.getElementById('lang-en').classList.toggle('active', LANG==='en');
+}
+
+document.getElementById('lang-fr').onclick = ()=>setLang('fr');
+document.getElementById('lang-en').onclick = ()=>setLang('en');
+function setLang(L){
+  LANG=L; localStorage.setItem('lea_lang',L); applyI18n();
+  /* Reset interactive demos when language switches */
+  resetSim(); chatStarted=false; document.getElementById('chatBody').innerHTML=''; document.getElementById('chatFoot').innerHTML='';
+  document.getElementById('leadCreated').style.display='none';
+  document.querySelectorAll('.scn').forEach(x=>x.classList.remove('active'));
+  if(document.getElementById('diagnostic')&&document.getElementById('diagnostic').classList.contains('active')) startChat();
+  computeRoi();
+}
+
+/* ====== Navigation ====== */
 const screen=document.getElementById('screen');
 const botnav=document.getElementById('botnav');
 botnav.addEventListener('click',e=>{
@@ -609,19 +1433,19 @@ botnav.addEventListener('click',e=>{
   document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
   document.getElementById(b.dataset.sec).classList.add('active');
   screen.scrollTo({top:0,behavior:'smooth'});
-  if(b.dataset.sec==='callflow') startSim();
-  if(b.dataset.sec==='diagnostic') startChat();
-  if(b.dataset.sec==='mobile') initSig();
+  if(b.dataset.sec==='lea') startSim();
+  if(b.dataset.sec==='customers'){const a=document.querySelector('#ttabs button.active');if(a&&a.dataset.pane==='tp-diag')startChat()}
+  if(b.dataset.sec==='ground') initSig();
 });
 
-/* Dashboard segments */
+/* ====== Dashboard tabs ====== */
 const dseg=document.getElementById('dseg');
 dseg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   dseg.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
   document.querySelectorAll('.dpane').forEach(p=>p.classList.remove('active'));
   document.getElementById(b.dataset.pane).classList.add('active')});
 
-/* Mobile app tabs */
+/* ====== Mobile tabs ====== */
 const mtabs=document.getElementById('mtabs');
 mtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   mtabs.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
@@ -629,23 +1453,136 @@ mtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   document.getElementById(b.dataset.tab).classList.add('active');
   if(b.dataset.tab==='mt-pod') setTimeout(initSig,50)});
 
-/* SLA timers */
+/* ====== Customers tabs ====== */
+const ttabs=document.getElementById('ttabs');
+ttabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  ttabs.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('.touch-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById(b.dataset.pane).classList.add('active');
+  if(b.dataset.pane==='tp-diag') startChat()});
+
+/* ====== SLA live timers ====== */
 const slaStart=Date.now();
 setInterval(()=>{document.querySelectorAll('.sla[data-mins]').forEach(el=>{
   let total=parseInt(el.dataset.mins)*60 - Math.floor((Date.now()-slaStart)/1000);
-  if(total<0){el.textContent='dépassé ⚠';el.className='sla late';return}
+  if(total<0){el.textContent=LANG==='fr'?'dépassé ⚠':'overdue ⚠';el.className='sla late';return}
   const h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;
   el.textContent=(h>0?h+'h ':'')+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';
   el.className='sla '+(total<3600?'warn':'ok');})},1000);
 
-/* ===== Call simulator ===== */
+/* ====== Live counter on dashboard ====== */
+let lcCalls=12, lcLeads=4, lcSec=10000; // 2h47 = 9999s start (display will show 2h47)
+setInterval(()=>{
+  lcSec++;
+  if(Math.random()<0.03){lcCalls++;document.getElementById('liveCalls').textContent=lcCalls}
+  if(Math.random()<0.012){lcLeads++;document.getElementById('liveLeads').textContent=lcLeads}
+  const h=Math.floor(lcSec/3600),m=Math.floor(lcSec%3600/60);
+  document.getElementById('liveTime').textContent = h+'h'+String(m).padStart(2,'0');
+},1000);
+
+/* ====== ROI calculator ====== */
+function computeRoi(){
+  const calls = parseInt(document.getElementById('sCalls').value);
+  const ab = parseInt(document.getElementById('sAb').value);
+  const dso = parseInt(document.getElementById('sDso').value);
+  const leadsLost = parseInt(document.getElementById('sLeads').value);
+  document.getElementById('vCalls').textContent = calls;
+  document.getElementById('vAb').textContent = ab;
+  document.getElementById('vDso').textContent = dso;
+  document.getElementById('vLeads').textContent = leadsLost;
+
+  // savings model (annual)
+  const callsYr = calls * 240;
+  const missedRec = callsYr * (ab/100) * 40 * 0.60;          // recover 60% of missed at 40€/call margin
+  const repeatRec = callsYr * 2.4 * 0.40 * 0.70;             // 2.4 min × 0.40€/min × 70% recovery
+  const dsoSaving = (600000 * 0.075 * (dso/30)) * 0.50;      // capital cost of late + recovery 50%
+  const leadsRec = leadsLost * 1800 * 0.30;                  // 30% recovered at 1800€ ACV
+  const podSaving = 1800 * 18/60 * 25 * 0.80;                // 1800 visits × 18min × 25€/h × 80%
+
+  const total = missedRec + repeatRec + dsoSaving + leadsRec + podSaving;
+  animateNumber('roiNum', total);
+  document.getElementById('bCalls').textContent = nfmt(Math.round(missedRec));
+  document.getElementById('bRepeat').textContent = nfmt(Math.round(repeatRec));
+  document.getElementById('bDso').textContent = nfmt(Math.round(dsoSaving));
+  document.getElementById('bLeads').textContent = nfmt(Math.round(leadsRec));
+  document.getElementById('bPod').textContent = nfmt(Math.round(podSaving));
+}
+let roiAnim=null;
+function animateNumber(id, target){
+  cancelAnimationFrame(roiAnim);
+  const el=document.getElementById(id);
+  const cur = parseInt((el.textContent||'0').replace(/[^\d]/g,''))||0;
+  const start=performance.now(),dur=400;
+  function step(t){
+    const p=Math.min(1,(t-start)/dur);
+    const v = Math.round(cur + (target-cur)*p);
+    el.textContent = nfmt(v);
+    if(p<1) roiAnim=requestAnimationFrame(step);
+  }
+  roiAnim=requestAnimationFrame(step);
+}
+['sCalls','sAb','sDso','sLeads'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', computeRoi);
+});
+
+/* ====== Léa voice + simulator ====== */
 const convo=document.getElementById('convo'),choices=document.getElementById('choices'),syslog=document.getElementById('syslog');
 const ctxCard=document.getElementById('ctxCard'),ctxRows=document.getElementById('ctxRows'),ctxTitle=document.getElementById('ctxTitle');
-let simStarted=false,callSec=0,callInt=null;
-function startTimer(){clearInterval(callInt);callSec=0;callInt=setInterval(()=>{callSec++;
-  document.getElementById('callTimer').textContent=String(Math.floor(callSec/60)).padStart(2,'0')+':'+String(callSec%60).padStart(2,'0')},1000)}
+const leaAvatar=document.getElementById('leaAvatar'),leaWave=document.getElementById('leaWave'),ttsWarn=document.getElementById('ttsWarn');
+let simStarted=false;
+
+/* Web Speech API */
+let voicesReady=false, frVoice=null;
+function loadVoices(){
+  if(!('speechSynthesis' in window)){ttsWarn.textContent=t('tts.unavail');ttsWarn.classList.add('show');return}
+  const list=speechSynthesis.getVoices();
+  if(!list.length) return;
+  voicesReady=true;
+  // Prefer named French female voices, fall back to any fr-* voice
+  frVoice = list.find(v=>/fr-FR/i.test(v.lang) && /(amelie|am[eé]lie|audrey|virginie|julie|c[eé]line|marie|aurelie|aur[eé]lie)/i.test(v.name))
+         || list.find(v=>/fr-FR/i.test(v.lang) && /female/i.test(v.name))
+         || list.find(v=>/^fr/i.test(v.lang));
+  if(!frVoice){ttsWarn.textContent=t('tts.noFr');ttsWarn.classList.add('show')}
+}
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+function speakLea(){
+  if(!('speechSynthesis' in window)){
+    ttsWarn.textContent=t('tts.unavail');ttsWarn.classList.add('show');
+    leaWave.classList.add('on');setTimeout(()=>leaWave.classList.remove('on'),3500);return
+  }
+  if(!voicesReady) loadVoices();
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t('lea.greeting'));
+  u.lang='fr-FR'; u.rate=0.98; u.pitch=1.05; u.volume=1;
+  if(frVoice) u.voice = frVoice;
+  u.onstart=()=>{leaAvatar.classList.add('speaking');leaWave.classList.add('on');document.getElementById('leaTap').style.display='none'};
+  u.onend=u.onerror=()=>{leaAvatar.classList.remove('speaking');leaWave.classList.remove('on');document.getElementById('leaTap').style.display='inline-flex'};
+  try{speechSynthesis.speak(u)}catch(e){
+    ttsWarn.textContent=t('tts.unavail');ttsWarn.classList.add('show');
+    leaAvatar.classList.remove('speaking');
+  }
+}
+
+let callSec=0,callInt=null;
+function startTimer(){clearInterval(callInt);callSec=0;callInt=setInterval(()=>{callSec++;},1000)}
 function say(who,txt,delay=0){setTimeout(()=>{const d=document.createElement('div');d.className='bubble '+who;
-  d.innerHTML=(who==='agent'?'<div class="who">Léa · IA</div>':'')+txt;convo.appendChild(d);convo.scrollTop=convo.scrollHeight},delay)}
+  d.innerHTML=(who==='agent'?'<div class="who">Léa · IA</div>':'')+txt;convo.appendChild(d);convo.scrollTop=convo.scrollHeight;
+  if(who==='agent') quietSpeak(txt);
+},delay)}
+function quietSpeak(html){
+  // Speak only the first sentence to avoid long TTS sessions
+  if(!('speechSynthesis' in window) || !frVoice) return;
+  const txt = html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const firstSent = txt.split(/[.!?]/)[0].slice(0,160);
+  if(firstSent.length<5) return;
+  const u=new SpeechSynthesisUtterance(firstSent);
+  u.lang='fr-FR'; u.rate=1.0; u.pitch=1.05; u.voice=frVoice;
+  speechSynthesis.cancel();
+  try{speechSynthesis.speak(u)}catch(e){}
+}
 function log(tag,cls,msg,delay=0){setTimeout(()=>{if(syslog.querySelector('.empty-log'))syslog.innerHTML='';
   const d=document.createElement('div');d.className='log-item';
   const t='09:'+String(42+Math.floor(callSec/60)).padStart(2,'0');
@@ -654,112 +1591,157 @@ function setChoices(list,hint){choices.innerHTML='';
   if(hint){const h=document.createElement('div');h.className='hint';h.textContent=hint;choices.appendChild(h)}
   list.forEach(c=>{const b=document.createElement('button');b.innerHTML=c.label;
     b.onclick=()=>{say('caller',c.label.replace(/<[^>]+>/g,''));choices.innerHTML='';c.next()};choices.appendChild(b)})}
-function resetSim(){convo.innerHTML='';choices.innerHTML='';syslog.innerHTML='<div class="empty-log">Les événements apparaîtront ici…</div>';ctxCard.style.display='none';simStarted=false;startSim()}
+function resetSim(){convo.innerHTML='';choices.innerHTML='';syslog.innerHTML=`<div class="empty-log">${t('s2.empty')}</div>`;ctxCard.style.display='none';simStarted=false;if('speechSynthesis' in window) speechSynthesis.cancel();startSim()}
 function startSim(){if(simStarted)return;simStarted=true;startTimer();
-  log('Net2Phone','voip','Appel entrant <b>06 12 34 56 78</b> → agent IA',300);
-  log('Hub','ia','Recherche Zoho… <b>aucune fiche</b> → nouveau contact',900);
-  say('agent','Atmosphère Diffusion, bonjour ! Je suis Léa. Comment puis-je vous aider : <b>commercial</b>, <b>technique</b>, ou <b>facturation</b> ?',600);
+  log('Net2Phone','voip',t('log.incoming'),300);
+  log('Hub','ia',t('log.lookupNew'),900);
+  say('agent',t('lea.opening'),600);
   setTimeout(()=>setChoices([
-    {label:'🏢 « Je gère un immeuble, odeurs de vide-ordures… »',next:branchSales},
-    {label:'🔧 « Ma machine ne diffuse plus depuis hier. »',next:branchSav},
-    {label:'💳 « Ma carte a changé, le prélèvement a échoué. »',next:branchPay},
-  ],'Choisissez votre rôle d\'appelant'),1400)}
+    {label:t('lea.optSales'),next:branchSales},
+    {label:t('lea.optSav'),next:branchSav},
+    {label:t('lea.optPay'),next:branchPay},
+  ],t('lea.chooseHint')),1400)}
 function branchSales(){
-  say('agent','Très bien ! Pour que mon collègue ait tout le contexte : votre nom, l\'adresse, et un email ?',700);
-  say('caller','Marie Dupont, Résidence Le Parc, Paris 15ᵉ — m.dupont@leparc.fr. Deux vide-ordures.',2000);
-  log('IA Léa','ia','Intention : <b>commercial</b> · scénario « vide-ordures »',1200);
-  log('Zoho','zoho','Lead <b>L-1042</b> créé · reco <b>AD\'C Booster</b>',2800);
-  say('agent','Parfait Mme Dupont. Je vous mets en relation avec Dylan — il a déjà votre dossier. Un instant…',3400);
-  log('Net2Phone','voip','Transfert chaud → <b>mobile de Dylan</b>',4200);
-  log('WhatsApp','wa','Fiche contexte envoyée à Dylan',4800);
-  setTimeout(()=>{ctxTitle.textContent='Fiche transmise à Dylan';ctxRows.innerHTML=
-    row('Contact','M. Dupont · 06 12 34 56 78')+row('Site','Résidence Le Parc · Paris 15ᵉ')+
-    row('Besoin','2 vide-ordures · odeurs')+row('Reco IA','AD\'C Booster + mensuel')+row('Lead','L-1042');ctxCard.style.display='block'},5200);
-  say('agent','— Dylan décroche avec votre fiche : <b>vous n\'aurez rien à répéter.</b> ✅',5600);
+  say('agent',t('lea.salesAsk'),700);
+  say('caller',t('lea.salesAns'),2000);
+  log('IA Léa','ia',t('log.intent'),1200);
+  log('Zoho','zoho',t('log.leadCreated'),2800);
+  say('agent',t('lea.salesAck'),3400);
+  log('Net2Phone','voip',t('log.warmTransfer'),4200);
+  log('WhatsApp','wa',t('log.contextSent'),4800);
+  setTimeout(()=>{ctxTitle.textContent=t('ctx.salesT');ctxRows.innerHTML=
+    row(t('ctx.contact'),'M. Dupont · 06 12 34 56 78')+row(t('ctx.site'),'Résidence Le Parc · Paris 15ᵉ')+
+    row(t('ctx.need'),(LANG==='fr'?'2 vide-ordures · odeurs':'2 trash chutes · odors'))+row(t('ctx.aiReco'),(LANG==='fr'?'AD\'C Booster + mensuel':'AD\'C Booster + monthly'))+row(t('ctx.lead'),'L-1042');ctxCard.style.display='block'},5200);
+  say('agent',t('lea.salesEnd'),5600);
   endSim(6200)}
 function branchSav(){
-  say('agent','Désolée pour ce désagrément. Le nom de votre site ou l\'email du contrat ?',700);
-  say('caller','Tour Horizon, à La Défense — contrat mensuel.',1900);
-  log('Hub','ia','Lookup Zoho : <b>Tour Horizon</b> · AD\'C Booster · dernière visite 28/05',2400);
-  say('agent','Merci ! Je vois votre AD\'C Booster du local poubelles. Décrivez-moi le problème ?',3000);
-  say('caller','Voyant rouge, plus aucune diffusion depuis hier soir.',4300);
-  log('Zoho Desk','desk','Ticket <b>#T-2041</b> · <b>critique</b> · rappel sous <b>2h</b>',4900);
-  say('agent','Enregistré sous le ticket <b>T-2041</b>. Un technicien vous rappelle <b>avant 11h45</b> — confirmation WhatsApp immédiate.',5300);
-  log('WhatsApp','wa','Confirmation envoyée : #T-2041 · « rappel avant 11h45 »',6000);
-  setTimeout(()=>{ctxTitle.textContent='Ce que voit l\'équipe SAV';ctxRows.innerHTML=
-    row('Ticket','#T-2041 · critique')+row('Client','Tour Horizon · AD\'C Booster')+
-    row('Problème','Voyant rouge · arrêt')+row('Rappel avant','11h45 (SLA 2h)');ctxCard.style.display='block'},6400);
+  say('agent',t('lea.savAsk'),700);
+  say('caller',t('lea.savAns'),1900);
+  log('Hub','ia',t('log.lookupKnown'),2400);
+  say('agent',t('lea.savAsk2'),3000);
+  say('caller',t('lea.savAns2'),4300);
+  log('Zoho Desk','desk',t('log.ticket'),4900);
+  say('agent',t('lea.savAck'),5300);
+  log('WhatsApp','wa',t('log.waConfirm'),6000);
+  setTimeout(()=>{ctxTitle.textContent=t('ctx.savT');ctxRows.innerHTML=
+    row(t('ctx.ticket'),'#T-2041 · '+(LANG==='fr'?'critique':'critical'))+row(t('ctx.client'),'Tour Horizon · AD\'C Booster')+
+    row(t('ctx.problem'),(LANG==='fr'?'Voyant rouge · arrêt':'Red light · stopped'))+row(t('ctx.callbackBy'),'11h45 (SLA 2h)');ctxCard.style.display='block'},6400);
   endSim(7000)}
 function branchPay(){
-  say('agent','Je vais arranger cela. Pour votre sécurité, <b>je ne prends jamais de carte par téléphone</b> — je vous envoie un lien. SMS, email ou WhatsApp ?',700);
-  log('Hub','pay','Lookup Authorize.Net : prélèvement <b>refusé (carte expirée)</b> · 189 €',1400);
-  say('caller','WhatsApp, parfait.',2400);
-  log('Authorize.Net','pay','Lien sécurisé généré (page hébergée, 24h)',3000);
-  log('WhatsApp','wa','Lien envoyé : <b>pay.atmosphere.fr/x8Kq2</b>',3600);
-  say('agent','Envoyé ! Dès la mise à jour, le prélèvement repart et vous recevez un reçu. Autre chose ?',4200);
-  log('Zoho','zoho','Dossier <b>#F-311</b> · relance auto à J+3',5000);
-  setTimeout(()=>{ctxTitle.textContent='Ce que voit la facturation';ctxRows.innerHTML=
-    row('Dossier','#F-311 · carte expirée')+row('Montant','189 € · mensuel')+
-    row('Action','Lien sécurisé envoyé')+row('Conformité','0 donnée carte ✓');ctxCard.style.display='block'},5400);
+  say('agent',t('lea.payAsk'),700);
+  log('Hub','pay',t('log.payLookup'),1400);
+  say('caller',t('lea.payAns'),2400);
+  log('Authorize.Net','pay',t('log.payLink'),3000);
+  log('WhatsApp','wa',t('log.payWA'),3600);
+  say('agent',t('lea.payAck'),4200);
+  log('Zoho','zoho',t('log.payDossier'),5000);
+  setTimeout(()=>{ctxTitle.textContent=t('ctx.payT');ctxRows.innerHTML=
+    row(t('ctx.dossier'),t('ctx.dexp'))+row(t('ctx.amount'),t('ctx.dmonthly'))+
+    row(t('ctx.action'),t('ctx.dpaid'))+row(t('ctx.compliance'),t('ctx.compl'));ctxCard.style.display='block'},5400);
   endSim(6000)}
 function row(a,b){return `<div class="row"><span>${a}</span><span>${b}</span></div>`}
-function endSim(d){setTimeout(()=>setChoices([{label:'↻ Rejouer — tester un autre pôle',next:resetSim}],'Appel < 2 min, tout est tracé'),d)}
+function endSim(d){setTimeout(()=>setChoices([{label:t('lea.replay'),next:resetSim}],t('lea.endHint')),d)}
 
-/* ===== Signature pad ===== */
-let sigInit=false,drawing=false,hasInk=false,ctx2;
-function initSig(){const c=document.getElementById('sigpad');if(!c)return;
-  if(sigInit && c.width>0)return;sigInit=true;
-  const fit=()=>{const r=c.getBoundingClientRect();if(r.width===0)return;c.width=r.width*2;c.height=r.height*2;
-    ctx2=c.getContext('2d');ctx2.scale(2,2);ctx2.lineWidth=2.4;ctx2.lineCap='round';ctx2.strokeStyle='#1c2230'};
-  fit();
+/* ====== Signature pad + PDF ====== */
+let sigCtxReady=false,sigHandlersAttached=false,drawing=false,hasInk=false,sigCtx,sigPath=[];
+function ensureSigCtx(){
+  const c=document.getElementById('sigpad'); if(!c) return null;
+  const r=c.getBoundingClientRect(); if(r.width===0) return null;
+  if(!sigCtxReady || c.width===0){
+    c.width=Math.round(r.width*2); c.height=Math.round(r.height*2);
+    sigCtx=c.getContext('2d'); sigCtx.scale(2,2);
+    sigCtx.lineWidth=2.4; sigCtx.lineCap='round'; sigCtx.strokeStyle='#1a1f2e';
+    sigCtxReady=true;
+  }
+  return c;
+}
+function initSig(){
+  const c = ensureSigCtx(); if(!c) return;
+  if(sigHandlersAttached) return;
+  sigHandlersAttached=true;
   const pos=e=>{const r=c.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top}};
-  const start=e=>{drawing=true;hasInk=true;const p=pos(e);ctx2.beginPath();ctx2.moveTo(p.x,p.y);e.preventDefault()};
-  const move=e=>{if(!drawing)return;const p=pos(e);ctx2.lineTo(p.x,p.y);ctx2.stroke();e.preventDefault()};
+  const start=e=>{ensureSigCtx(); if(!sigCtx)return; drawing=true;hasInk=true;const p=pos(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);sigPath.push(['m',p.x,p.y]);e.preventDefault()};
+  const move=e=>{if(!drawing||!sigCtx)return;const p=pos(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();sigPath.push(['l',p.x,p.y]);e.preventDefault()};
   const end=()=>drawing=false;
   c.onmousedown=start;c.onmousemove=move;window.addEventListener('mouseup',end);
-  c.addEventListener('touchstart',start,{passive:false});c.addEventListener('touchmove',move,{passive:false});c.addEventListener('touchend',end)}
-function clearSig(){const c=document.getElementById('sigpad');ctx2&&ctx2.clearRect(0,0,c.width,c.height);hasInk=false}
-function validatePod(){if(!hasInk){alert('✍️ Faites d\'abord signer le client dans le cadre.');return}
-  document.getElementById('podForm').style.display='none';document.getElementById('podDone').style.display='block'}
+  c.addEventListener('touchstart',start,{passive:false});c.addEventListener('touchmove',move,{passive:false});c.addEventListener('touchend',end);
+}
+function clearSig(){const c=document.getElementById('sigpad');sigCtx&&sigCtx.clearRect(0,0,c.width,c.height);hasInk=false;sigPath=[]}
+function validatePod(){
+  if(!hasInk){alert(LANG==='fr'?'✍️ Faites d\'abord signer le client dans le cadre.':'✍️ Have the customer sign first.');return}
+  // Replay the signature on the PDF canvas (smaller)
+  const pdfC=document.getElementById('pdfSig');
+  const pdfCtx=pdfC.getContext('2d');
+  pdfCtx.clearRect(0,0,pdfC.width,pdfC.height);
+  pdfCtx.lineWidth=1.6;pdfCtx.lineCap='round';pdfCtx.strokeStyle='#1a1f2e';
+  const src=document.getElementById('sigpad');
+  const scaleX=pdfC.width/(src.width/2), scaleY=pdfC.height/(src.height/2);
+  pdfCtx.beginPath();
+  sigPath.forEach(([op,x,y])=>{
+    const sx=x*scaleX, sy=y*scaleY;
+    if(op==='m') pdfCtx.moveTo(sx,sy); else pdfCtx.lineTo(sx,sy);
+  });
+  pdfCtx.stroke();
+  // Update date
+  const now=new Date();
+  const day=String(now.getDate()).padStart(2,'0'),mo=String(now.getMonth()+1).padStart(2,'0'),yr=now.getFullYear();
+  const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('pdfDate').textContent = (LANG==='fr'?`${day}/${mo}/${yr} · ${hh}h${mm}`:`${yr}-${mo}-${day} · ${hh}:${mm}`);
+  document.getElementById('podForm').style.display='none';
+  document.getElementById('podDone').style.display='block';
+}
 function resetPod(){document.getElementById('podDone').style.display='none';document.getElementById('podForm').style.display='flex';clearSig()}
 
-/* ===== Diagnostic chat ===== */
+/* ====== Diagnostic chat ====== */
 const chatBody=document.getElementById('chatBody'),chatFoot=document.getElementById('chatFoot');
 let chatStarted=false,scn=null;
 function cSay(who,html,delay=0){setTimeout(()=>{const d=document.createElement('div');d.className='bubble '+(who==='bot'?'agent':'caller');
-  d.innerHTML=(who==='bot'?'<div class="who">Assistant</div>':'')+html;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight},delay)}
+  d.innerHTML=(who==='bot'?`<div class="who">${t('d.botName')}</div>`:'')+html;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight},delay)}
 function cOpts(list,delay=0){setTimeout(()=>{chatFoot.innerHTML='';list.forEach(o=>{const b=document.createElement('button');b.textContent=o.label;
   b.onclick=()=>{cSay('user',o.label);chatFoot.innerHTML='';o.next()};chatFoot.appendChild(b)})},delay)}
 function mark(id){document.querySelectorAll('.scn').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function startChat(){if(chatStarted)return;chatStarted=true;
-  cSay('bot','Bonjour 👋 Décrivez-moi votre problème d\'odeur, je vous propose la bonne solution en 3 questions.',200);
-  cSay('bot','De quel type de lieu s\'agit-il ?',900);
-  cOpts([{label:'🏢 Immeuble',next:q2},{label:'🏨 Hôtel / commerce',next:q2},{label:'🏋️ Salle de sport',next:q2},{label:'🏠 Domicile',next:q2Home}],1300)}
-function q2(){cSay('bot','D\'où vient principalement la gêne ?',500);
+  cSay('bot',t('d.intro1'),200);
+  cSay('bot',t('d.intro2'),900);
+  cOpts([{label:t('d.q1.b1'),next:q2},{label:t('d.q1.b2'),next:q2},{label:t('d.q1.b3'),next:q2},{label:t('d.q1.b4'),next:q2Home}],1300)}
+function q2(){cSay('bot',t('d.q2'),500);
   cOpts([
-    {label:'🗑️ Vide-ordures',next:()=>{scn={id:'scn-chute',name:'Vide-ordures',reco:"AD'C Booster (300 m²)"};mark(scn.id);q3()}},
-    {label:'💧 Eau stagnante',next:()=>{scn={id:'scn-eau',name:'Eau stagnante',reco:"AD'scent + neutralisant"};mark(scn.id);q3()}},
-    {label:'🚿 Canalisations',next:()=>{scn={id:'scn-drain',name:'Canalisations',reco:"AD'C Night & Day"};mark(scn.id);q3()}},
-    {label:'🌸 Créer une ambiance',next:()=>{scn={id:'scn-amb',name:'Signature olfactive',reco:"AD'scent + collection"};mark(scn.id);q3()}},
+    {label:t('d.q2.chute'),next:()=>{scn={id:'scn-chute',name:t('d.scn.chute'),reco:"AD'C Booster (300 m²)",img:'https://atmospherediffusion.com/wp-content/uploads/2021/05/AD-booster.jpg'};mark(scn.id);q3()}},
+    {label:t('d.q2.eau'),next:()=>{scn={id:'scn-eau',name:t('d.scn.eau'),reco:"AD'scent + neutralisant",img:'https://atmospherediffusion.com/wp-content/uploads/2021/05/ad-scent.jpg'};mark(scn.id);q3()}},
+    {label:t('d.q2.drain'),next:()=>{scn={id:'scn-drain',name:t('d.scn.drain'),reco:"AD'C Night & Day",img:'https://atmospherediffusion.com/wp-content/uploads/2021/06/ADc-night-day.jpg'};mark(scn.id);q3()}},
+    {label:t('d.q2.amb'),next:()=>{scn={id:'scn-amb',name:t('d.scn.amb'),reco:"AD'scent + Parfumaire",img:'https://atmospherediffusion.com/wp-content/uploads/2021/05/ad-scent.jpg'};mark(scn.id);q3()}},
   ],900)}
-function q2Home(){scn={id:'scn-amb',name:'Domicile',reco:'CozyAir Parfumaire + recharges auto'};mark('scn-amb');
-  cSay('bot','Pour la maison, notre marque <b>Parfumaire</b> est idéale : CozyAir, parfums d\'hôtellerie de luxe (Thé Noir, Bois Tibet…), recharges automatiques.',500);q3()}
-function q3(){cSay('bot','Quelle surface concernée ?',500);
-  cOpts([{label:'< 50 m²',next:reco},{label:'50–150 m²',next:reco},{label:'> 150 m²',next:reco}],900)}
-function reco(){cSay('bot','Merci ! Voici ma recommandation 👇',500);
+function q2Home(){scn={id:'scn-amb',name:t('d.scn.home'),reco:'CozyAir Parfumaire',img:'https://shop.parfumaire.com/cdn/shop/products/bois-tibet-955132_2048x2048.jpg?v=1698868562'};mark('scn-amb');
+  cSay('bot',t('d.home'),500);q3()}
+function q3(){cSay('bot',t('d.q3'),500);
+  cOpts([{label:t('d.q3.s1'),next:reco},{label:t('d.q3.s2'),next:reco},{label:t('d.q3.s3'),next:reco}],900)}
+function reco(){cSay('bot',t('d.recoIntro'),500);
   setTimeout(()=>{const d=document.createElement('div');d.className='reco';
-    d.innerHTML=`<div class="tagline">Scénario « ${scn.name} »</div><h4>${scn.reco}</h4>
-    <ul><li>Neutralisation active (technologie brevetée)</li><li>Service mensuel : recharge + entretien</li><li>Parfum au choix (8 collections)</li></ul>
-    <div class="price">À partir de <b>149 €/mois</b> — installation incluse</div>`;chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight},1100);
-  cSay('bot','Souhaitez-vous qu\'un conseiller vous rappelle avec un devis ?',2000);
-  cOpts([{label:'✅ Oui — rappel sous 1h',next:capture},{label:'📧 Étude par email',next:capture}],2400)}
-function capture(){cSay('bot','Parfait. Votre nom, téléphone et email ? <i>(simulé en 1 clic)</i>',500);
-  cOpts([{label:'Karim Benali · 06 98 76 54 32',next:done}],900)}
-function done(){cSay('bot','Merci Karim ! ✅ <b>Dylan vous rappelle sous 1h</b> pour le scénario « '+scn.name+' ». Confirmation WhatsApp envoyée.',600);
-  setTimeout(()=>{document.getElementById('lcScn').textContent=scn.name;document.getElementById('lcReco').textContent=scn.reco.split('(')[0].trim();
-    document.getElementById('leadCreated').style.display='block';document.getElementById('leadCreated').scrollIntoView({behavior:'smooth',block:'nearest'})},1300);
-  cOpts([{label:'↻ Rejouer le diagnostic',next:()=>{chatBody.innerHTML='';document.getElementById('leadCreated').style.display='none';
+    const benefits = t('d.recoBenefits').split('|').map(b=>'<li>'+b+'</li>').join('');
+    d.innerHTML=`<div class="reco-img"><img src="${scn.img}" alt="" onerror="this.style.display='none'"><div class="mist"></div></div>
+      <div class="reco-body">
+        <div class="tagline">${t('d.recoTitle')} « ${scn.name} »</div>
+        <h4>${scn.reco}</h4>
+        <ul>${benefits}</ul>
+        <div class="price">${t('d.recoFrom')} <b>149 €</b>${t('d.recoMonth')}</div>
+      </div>`;
+    chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight},1100);
+  cSay('bot',t('d.askCallback'),2100);
+  cOpts([{label:t('d.askYes'),next:capture},{label:t('d.askEmail'),next:capture}],2500)}
+function capture(){cSay('bot',t('d.askInfo'),500);
+  cOpts([{label:t('d.fakeUser'),next:done}],900)}
+function done(){
+  cSay('bot',t('d.thanks').replace('{scn}',scn.name),600);
+  setTimeout(()=>{document.getElementById('lcScn').textContent=scn.name;
+    document.getElementById('lcReco').textContent=scn.reco.split('(')[0].trim();
+    document.getElementById('leadCreated').style.display='block';
+    document.getElementById('leadCreated').scrollIntoView({behavior:'smooth',block:'nearest'})},1300);
+  cOpts([{label:t('d.replay'),next:()=>{chatBody.innerHTML='';document.getElementById('leadCreated').style.display='none';
     document.querySelectorAll('.scn').forEach(x=>x.classList.remove('active'));chatStarted=false;startChat()}}],2200)}
+
+/* ====== Init ====== */
+applyI18n();
+computeRoi();
 </script>
 </body>
 </html>
